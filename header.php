@@ -1,3 +1,8 @@
+<p class="anuncio">
+    <i class="bx bxs-truck" aria-hidden="true"></i>
+    Envío gratis<span class="anuncio__extra"> a todo México en compras</span> desde <?php echo dinero(ENVIO_GRATIS); ?>
+</p>
+
 <header class="encabezado" id="encabezado">
     <a href="index.php" class="encabezado__logo" aria-label="NEXORA, inicio">
         <img src="<?php echo recurso('image/logo.png'); ?>" alt="NEXORA">

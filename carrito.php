@@ -2,6 +2,7 @@
 require 'config/config.php';
 require 'config/basededatos.php';
 require 'back/carritoLista.php';
+require 'back/piezas.php';
 
 $db  = new Database();
 $con = $db->conectar();
@@ -9,6 +10,17 @@ $con = $db->conectar();
 $lista_carrito = obtenerCarrito($con);
 $total         = totalCarrito($lista_carrito);
 $piezas        = array_sum(array_column($lista_carrito, 'cantidad'));
+$falta_envio   = max(0, ENVIO_GRATIS - $total);
+
+// Sugerencias: las piezas con más descuento que todavía no están en el carrito.
+$en_carrito = array_map('intval', array_column($lista_carrito, 'id')) ?: [0];
+$marcas     = implode(',', array_fill(0, count($en_carrito), '?'));
+$sql = $con->prepare(
+    "SELECT id, nombre, precio, descuento, id_categoria FROM productos
+     WHERE activo = 1 AND id NOT IN ($marcas) ORDER BY descuento DESC, id LIMIT 4"
+);
+$sql->execute($en_carrito);
+$sugerencias = $sql->fetchAll(PDO::FETCH_ASSOC);
 
 $titulo = 'Tu carrito | NEXORA';
 ?>
@@ -30,7 +42,22 @@ $titulo = 'Tu carrito | NEXORA';
         <?php } else { ?>
             <h1 class="pagina__titulo">Tu carrito</h1>
 
-            <div class="lineas">
+            <!-- barra de envío gratis: muestra cuánto falta y se actualiza al cambiar cantidades -->
+            <div class="envio" id="envio" data-meta="<?php echo ENVIO_GRATIS; ?>">
+                <p class="envio__texto" id="envio_texto">
+                    <?php if ($falta_envio > 0) { ?>
+                        Te faltan <strong><?php echo dinero($falta_envio); ?></strong> para el envío gratis.
+                    <?php } else { ?>
+                        <strong>Tu pedido ya tiene envío gratis.</strong>
+                    <?php } ?>
+                </p>
+                <div class="envio__barra" role="progressbar" aria-label="Avance hacia el envío gratis"
+                     aria-valuemin="0" aria-valuemax="<?php echo ENVIO_GRATIS; ?>" aria-valuenow="<?php echo (int) min($total, ENVIO_GRATIS); ?>">
+                    <span id="envio_relleno" style="width: <?php echo round(min(1, $total / ENVIO_GRATIS) * 100); ?>%"></span>
+                </div>
+            </div>
+
+            <div class="lineas" id="lineas_carrito">
                 <?php foreach ($lista_carrito as $producto) {
                     $_id = (int) $producto['id']; ?>
                     <article class="linea" id="linea_<?php echo $_id; ?>">
@@ -80,11 +107,26 @@ $titulo = 'Tu carrito | NEXORA';
                     </p>
                 </div>
                 <?php if (isset($_SESSION['user_cliente'])) { ?>
-                    <a href="realizarpago.php" class="boton boton--claro">Continuar con el pago</a>
+                    <a href="realizarpago.php" class="boton">Continuar con el pago</a>
                 <?php } else { ?>
-                    <a href="login.php?pago" class="boton boton--claro">Iniciar sesión para pagar</a>
+                    <a href="login.php?pago" class="boton">Iniciar sesión para pagar</a>
                 <?php } ?>
+                <p class="resumen__seguro"><i class="bx bx-lock-alt" aria-hidden="true"></i> Pago protegido. Cambios gratis durante 30 días.</p>
             </div>
+        <?php } ?>
+
+        <?php if ($sugerencias) { ?>
+            <section class="seccion">
+                <div class="seccion__encabezado">
+                    <h2 class="seccion__titulo"><?php echo $lista_carrito ? 'Agrega también' : 'Para empezar'; ?></h2>
+                    <?php if ($lista_carrito && $falta_envio > 0) { ?>
+                        <p class="seccion__apoyo">Cualquiera de estas te acerca al envío gratis.</p>
+                    <?php } ?>
+                </div>
+                <div class="rejilla">
+                    <?php foreach ($sugerencias as $row) { pintarPieza($row); } ?>
+                </div>
+            </section>
         <?php } ?>
     </main>
 

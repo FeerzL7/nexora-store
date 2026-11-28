@@ -34,6 +34,7 @@ $total = totalCarrito($lista);
 
 $datos['sub']    = PRECIO . '0.00';
 $datos['total']  = PRECIO . number_format($total, 2, '.', ',');
+$datos['total_num'] = round($total, 2);
 $datos['numero'] = array_sum($_SESSION['carrito']['productos'] ?? []);
 
 foreach ($lista as $linea) {

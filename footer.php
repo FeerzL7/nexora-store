@@ -44,5 +44,6 @@
 </footer>
 
 <div class="mensajito" id="mensajito" role="status" aria-live="polite">
-    <i class="bx bx-check-circle"></i><span id="mensajito_texto"></span>
+    <i class="bx bx-check-circle" aria-hidden="true"></i><span id="mensajito_texto"></span>
+    <a class="mensajito__enlace" href="carrito.php">Ver carrito</a>
 </div>

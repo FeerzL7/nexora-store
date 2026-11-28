@@ -224,3 +224,34 @@ lugar de morir a media cabecera.
 - `config/basededatos.php` trae las credenciales en texto plano.
 - El panel no permite subir la foto del producto; hay que copiarla a mano a
   `image/productos/<id>/principal.webp`.
+
+---
+
+## 15. Tercera pasada: elementos para vender más
+
+Se conserva la identidad (aros, rojo nexo, Jost + Inter). Lo nuevo:
+
+- **Carrusel en la portada** con tres campañas: la marca, la oferta de la
+  semana (con botón para agregar directo y cuenta regresiva al domingo) y
+  joyería. En el teléfono se desliza con el dedo (`scroll-snap`); avanza solo
+  cada 6.5 s hasta que la persona lo toca. Los aros se separan y se enciman al
+  cambiar de diapositiva: es el único movimiento automático de la portada.
+- **Barra de anuncio** con el envío gratis (`ENVIO_GRATIS` en `back/ayudas.php`).
+- **Franja de confianza** bajo la portada: calificación, envío, cambios, pago.
+- **Tarjetas** con estrellas, número de reseñas, sello "Más vendido" y botón sólido.
+- **Reseñas** deslizables en la portada y en cada ficha (`back/resenas.php`).
+- **Ficha**: calificación, fecha estimada de entrega, garantías y una barra fija
+  de "Agregar" en el teléfono.
+- **Carrito**: barra de avance al envío gratis que se actualiza sin recargar,
+  sugerencias "Agrega también" y total fijo abajo en el teléfono.
+- **Aviso** al agregar con enlace "Ver carrito".
+- **Mobile**: catálogo a dos columnas, categorías en una fila, filtros
+  deslizables, botones de al menos 44 px.
+
+Se corrigieron dos fallos que ya existían: el menú del teléfono, cerrado fuera
+de la pantalla, hacía que el navegador alejara toda la página; y al abrirlo
+tapaba el botón para cerrarlo.
+
+**Importante:** las reseñas, calificaciones, "Más vendido" y "1,236 reseñas"
+son **ficticias** para la demo de la materia. Antes de vender de verdad hay que
+cambiarlas por datos reales o quitarlas.

@@ -151,21 +151,28 @@ h1, h2, h3, h4 {
 /* ---------- 4. Encabezado ---------- */
 
 .encabezado {
-    position: fixed;
-    inset: 0 0 auto 0;
+    position: sticky;
+    top: 0;
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     padding: 1.15rem var(--gutter);
-    background: transparent;
-    transition: background .3s var(--curva), box-shadow .3s var(--curva),
-                padding .3s var(--curva);
+    transition: padding .3s var(--curva);
 }
 
-.encabezado.fijo {
-    padding-block: .7rem;
+.encabezado::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: background .3s var(--curva), box-shadow .3s var(--curva);
+}
+
+.encabezado.fijo { padding-block: .7rem; }
+
+.encabezado.fijo::before {
     background: rgba(250, 250, 250, .92);
     backdrop-filter: blur(12px);
     box-shadow: 0 1px 0 var(--linea);
@@ -260,99 +267,8 @@ h1, h2, h3, h4 {
 
 .sesion__menu a:hover { background: var(--rubor); color: var(--nexo-hondo); }
 
-.hamburguesa { display: none; font-size: 1.9rem; cursor: pointer; }
-
-/* ---------- 5. Portada ---------- */
-
-.portada {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-    padding: 8rem var(--gutter) 4rem;
-    max-width: var(--ancho);
-    margin-inline: auto;
-}
-
-.portada__guia {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: .95rem;
-    color: var(--nexo);
-    margin-bottom: 1rem;
-}
-
-.portada__titulo {
-    font-size: clamp(3rem, 9vw, 6.2rem);
-    letter-spacing: -.035em;
-}
-
-/* Las dos líneas del título suben al cargar: es el único momento
-   de movimiento no provocado por el usuario en toda la página. */
-.portada__linea {
-    display: block;
-    overflow: hidden;
-}
-
-.portada__linea span {
-    display: block;
-    transform: translateY(102%);
-    animation: subir .85s var(--curva) forwards;
-}
-
-.portada__linea:nth-child(2) span { animation-delay: .1s; }
-
-@keyframes subir { to { transform: translateY(0); } }
-
-.portada__texto {
-    max-width: 42ch;
-    margin: 1.5rem 0 2.25rem;
-    font-size: 1.1rem;
-    color: var(--tinta-suave);
-}
-
-.portada__acciones { display: flex; flex-wrap: wrap; gap: .9rem; }
-
-/* El logotipo a escala gigante, con una pieza real dentro del aro */
-.portada__marca {
-    position: relative;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-}
-
-.portada__aro {
-    position: absolute;
-    border-radius: 50%;
-    aspect-ratio: 1;
-}
-
-.portada__aro--relleno {
-    width: 68%;
-    left: 0;
-    background: var(--nexo);
-    animation: aparecer 1s var(--curva) both;
-}
-
-.portada__aro--linea {
-    width: 68%;
-    right: 0;
-    border: 14px solid var(--tinta);
-    animation: aparecer 1s var(--curva) .15s both;
-}
-
-@keyframes aparecer {
-    from { opacity: 0; transform: scale(.86); }
-    to   { opacity: 1; transform: scale(1); }
-}
-
-.portada__pieza {
-    position: relative;
-    width: 46%;
-    animation: aparecer .9s var(--curva) .3s both;
-}
+/* Posicionado para quedar encima del panel del menú y poder cerrarlo */
+.hamburguesa { display: none; position: relative; font-size: 1.9rem; cursor: pointer; }
 
 /* ---------- 6. Categorías ---------- */
 
@@ -530,94 +446,13 @@ h1, h2, h3, h4 {
     color: var(--tinta-suave);
 }
 
-/* ---------- 9. Franja destacada ---------- */
-
-.destacado {
-    background: var(--tinta);
-    color: var(--papel);
-}
-
-.destacado__caja {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-    padding-block: clamp(3rem, 7vw, 5.5rem);
-}
-
-.destacado__guia {
-    font-family: var(--display);
-    font-weight: 600;
-    color: var(--nexo);
-    margin-bottom: .9rem;
-}
-
-.destacado__titulo { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1rem; }
-
-.destacado__texto {
-    max-width: 44ch;
-    color: rgba(250, 250, 250, .72);
-    margin-bottom: 1.75rem;
-}
-
-.destacado__precio {
-    display: flex;
-    align-items: baseline;
-    gap: .9rem;
-    font-family: var(--display);
-    font-size: 1.9rem;
-    font-weight: 600;
-    margin-bottom: 1.75rem;
-}
-
-.destacado__precio del {
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: rgba(250, 250, 250, .5);
-}
-
-.destacado__visual {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-}
-
-.destacado__disco {
-    position: absolute;
-    width: 74%;
-    aspect-ratio: 1;
-    background: var(--nexo);
-    border-radius: 50%;
-}
-
-.destacado__foto { position: relative; width: 50%; filter: invert(1); }
-
-/* ---------- 10. Servicios ---------- */
-
-.servicios {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    padding-block: clamp(3rem, 6vw, 4.5rem);
-    border-top: 1px solid var(--linea);
-}
-
-.servicio { display: flex; gap: 1rem; align-items: flex-start; }
-
-.servicio i { font-size: 1.7rem; color: var(--nexo); }
-
-.servicio h3 { font-size: 1.1rem; margin-bottom: .25rem; }
-
-.servicio p { color: var(--tinta-suave); font-size: .95rem; }
-
 /* ---------- 11. Ficha de producto ---------- */
 
 .ficha {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(2rem, 5vw, 4.5rem);
-    padding-top: 8rem;
+    padding-top: 2.5rem;
 }
 
 .ficha__galeria { display: grid; gap: 1rem; }
@@ -680,7 +515,7 @@ h1, h2, h3, h4 {
 
 /* ---------- 12. Carrito ---------- */
 
-.pagina { padding-top: 8rem; }
+.pagina { padding-top: 2.5rem; }
 
 .pagina__titulo { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 2rem; }
 
@@ -938,18 +773,9 @@ h1, h2, h3, h4 {
 /* ---------- 18. Adaptable ---------- */
 
 @media (max-width: 980px) {
-    .portada {
-        grid-template-columns: 1fr;
-        padding-top: 7rem;
-    }
+    .ficha { grid-template-columns: 1fr; }
 
-    .portada__marca { max-width: 420px; margin-top: 1rem; }
-
-    .destacado__caja, .ficha { grid-template-columns: 1fr; }
-
-    .destacado__visual { max-width: 380px; }
-
-    .servicios, .categorias { grid-template-columns: 1fr; }
+    .categorias { grid-template-columns: 1fr; }
 
     .categoria {
         grid-template-columns: 120px 1fr;
@@ -973,20 +799,29 @@ h1, h2, h3, h4 {
         padding: 6rem 2rem 2rem;
         background: var(--papel-puro);
         box-shadow: -16px 0 40px rgba(26, 26, 26, .14);
-        transform: translateX(100%);
-        transition: transform .35s var(--curva);
+        /* Cerrado se recorta en vez de moverse fuera de la pantalla: un panel
+           fijo fuera del borde hacía que el teléfono alejara toda la página. */
+        clip-path: inset(0 0 0 100%);
+        visibility: hidden;
+        transition: clip-path .35s var(--curva), visibility .35s;
     }
 
-    .menu.abierto { transform: translateX(0); }
+    .menu.abierto { clip-path: inset(0 -60px 0 -60px); visibility: visible; }
 
     .menu a { font-size: 1.2rem; font-family: var(--display); font-weight: 600; }
 
+    /* Arriba nombre y quitar; abajo cantidad y subtotal, junto a la foto */
     .linea {
         grid-template-columns: 72px 1fr auto;
-        row-gap: .85rem;
+        grid-template-areas: "foto info quitar" "foto cant sub";
+        gap: .6rem .9rem;
     }
 
-    .linea__subtotal { grid-column: 2 / 4; text-align: left; }
+    .linea__foto { grid-area: foto; align-self: start; }
+    .linea > div:nth-of-type(1) { grid-area: info; }
+    .linea > div:nth-of-type(2) { grid-area: cant; }
+    .linea__subtotal { grid-area: sub; min-width: 0; }
+    .linea__quitar { grid-area: quitar; align-self: start; width: 44px; height: 44px; margin: -.6rem -.6rem 0 0; }
 
     .campos--dos { grid-template-columns: 1fr; }
 
@@ -1008,5 +843,570 @@ h1, h2, h3, h4 {
 
     .aparece { opacity: 1; transform: none; }
 
-    .portada__linea span { transform: none; }
+}
+
+/* ============================================================
+   20. Conversión: carrusel, confianza, reseñas, envío gratis
+   Segunda capa sobre el mismo sistema: los aros siguen siendo el
+   gesto principal; aquí se mueven entre diapositivas.
+   ============================================================ */
+
+/* ---------- barra de anuncio ---------- */
+
+.anuncio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem var(--gutter);
+    background: var(--tinta);
+    color: var(--papel);
+    font-size: .85rem;
+    text-align: center;
+}
+
+.anuncio i { color: var(--nexo); font-size: 1.1rem; }
+
+/* Los anclas no quedan tapadas por el encabezado fijo */
+.seccion, [id] { scroll-margin-top: 5.5rem; }
+
+/* ---------- botones nuevos ---------- */
+
+.boton--grande { padding: 1.1rem 2.4rem; font-size: 1.05rem; }
+
+.boton--claro-linea {
+    background: transparent;
+    color: var(--papel);
+    border-color: rgba(250, 250, 250, .6);
+}
+
+.boton--claro-linea:hover { background: var(--papel); border-color: var(--papel); color: var(--tinta); }
+
+.boton i { font-size: 1.25em; }
+
+/* ---------- carrusel de portada ---------- */
+
+.carrusel {
+    max-width: var(--ancho);
+    margin: clamp(.5rem, 2vw, 1.25rem) auto 0;
+    padding-inline: var(--gutter);
+}
+
+.carrusel__pista {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 28px;
+    overscroll-behavior-x: contain;
+}
+
+.carrusel__pista::-webkit-scrollbar { display: none; }
+
+.diapo {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    min-height: min(600px, 76svh);
+    padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.diapo--papel { background: var(--papel-puro); box-shadow: inset 0 0 0 1px var(--linea); border-radius: 28px; }
+.diapo--tinta { background: var(--tinta); color: var(--papel); }
+.diapo--rubor { background: var(--rubor); }
+
+.diapo__guia {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--nexo);
+    margin-bottom: 1rem;
+}
+
+.diapo--tinta .diapo__guia { color: var(--papel); opacity: .7; }
+
+.diapo__titulo {
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    letter-spacing: -.035em;
+    max-width: 13ch;
+    text-wrap: balance;
+}
+
+.diapo__apoyo {
+    max-width: 40ch;
+    margin: 1.25rem 0 2rem;
+    font-size: 1.08rem;
+    color: var(--tinta-suave);
+}
+
+.diapo--tinta .diapo__apoyo { color: rgba(250, 250, 250, .72); }
+
+.diapo__precio {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin-top: 1.25rem;
+    font-family: var(--display);
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+.diapo__precio del { font-size: 1.1rem; font-weight: 400; color: rgba(250, 250, 250, .5); }
+
+.diapo__precio + .diapo__apoyo { margin-top: .5rem; }
+
+/* La cuenta regresiva es el dato que empuja la decisión: va en una pastilla roja */
+.cuenta {
+    display: inline-block;
+    padding: .05rem .6rem;
+    background: var(--nexo);
+    color: var(--papel-puro);
+    border-radius: 100px;
+    font-variant-numeric: tabular-nums;
+}
+
+.diapo__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* Los dos aros: separados mientras la diapositiva no está a la vista y se
+   enciman al llegar a ella. Es el único movimiento de la portada. */
+.diapo__marca {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+    aspect-ratio: 1;
+}
+
+.diapo__aro {
+    position: absolute;
+    top: 50%;
+    width: 66%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 0 -50%;
+    transition: transform .9s var(--curva), opacity .9s var(--curva);
+}
+
+.diapo__aro--relleno { left: 0; background: var(--nexo); transform: translateX(-10%) scale(.92); }
+.diapo__aro--linea { right: 0; border: 14px solid var(--tinta); transform: translateX(10%) scale(.92); opacity: .4; }
+
+.diapo.activa .diapo__aro { transform: none; opacity: 1; }
+
+.diapo__pieza {
+    position: absolute;
+    top: 50%;
+    left: 11%;
+    width: 44%;
+    translate: 0 -50%;
+    transition: transform .9s var(--curva);
+}
+
+.diapo.activa .diapo__pieza { transform: rotate(-6deg); }
+
+/* Oferta: el aro relleno se pasa a la derecha y el de contorno se vuelve claro */
+.diapo--tinta .diapo__aro--relleno { left: auto; right: 0; transform: translateX(10%) scale(.92); }
+.diapo--tinta .diapo__aro--linea { right: auto; left: 0; border-color: var(--papel); transform: translateX(-10%) scale(.92); }
+.diapo--tinta .diapo__pieza { left: auto; right: 11%; }
+
+/* Joyería: plato blanco y aro rojo, para que la pieza de línea negra se lea */
+.diapo--rubor .diapo__aro--relleno { background: var(--papel-puro); }
+.diapo--rubor .diapo__aro--linea { border-color: var(--nexo); }
+
+.carrusel__control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.carrusel__flecha {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    border: 1px solid var(--linea);
+    border-radius: 50%;
+    transition: background .2s var(--curva), color .2s var(--curva);
+}
+
+.carrusel__flecha:hover { background: var(--tinta); color: var(--papel); }
+
+.carrusel__puntos { display: flex; gap: .25rem; }
+
+/* El botón mide 28px para el dedo; el punto visible es más chico */
+.carrusel__punto {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+}
+
+.carrusel__punto::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 100px;
+    background: var(--linea);
+    transition: width .3s var(--curva), background .3s var(--curva);
+}
+
+.carrusel__punto.activo::before { width: 24px; background: var(--nexo); }
+
+/* ---------- franja de confianza ---------- */
+
+.confianza {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--linea);
+    font-size: .95rem;
+    color: var(--tinta-suave);
+}
+
+.confianza li { display: flex; align-items: center; gap: .6rem; }
+
+.confianza i { font-size: 1.45rem; color: var(--nexo); }
+
+.confianza .estrellas i { font-size: 1rem; }
+
+.confianza strong { color: var(--tinta); font-weight: 600; }
+
+.estrellas { display: inline-flex; gap: 1px; color: var(--nexo); line-height: 1; }
+
+/* ---------- tarjeta de producto: calificación y sello ---------- */
+
+.pieza__nota {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: .3rem;
+    font-size: .85rem;
+    color: var(--tinta-suave);
+}
+
+.pieza__resenas { opacity: .8; }
+
+.pieza__sello {
+    position: absolute;
+    top: .9rem; right: .9rem;
+    z-index: 2;
+    padding: .3rem .75rem;
+    background: var(--papel-puro);
+    color: var(--tinta);
+    box-shadow: inset 0 0 0 1px var(--linea);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: .8rem;
+    border-radius: 100px;
+}
+
+/* El botón de compra pasa a ser sólido: es la acción principal de la tarjeta */
+.pieza__agregar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    background: var(--tinta);
+    color: var(--papel);
+    border-color: var(--tinta);
+}
+
+.pieza__agregar i { font-size: 1.2rem; }
+
+.pieza__agregar:hover { background: var(--nexo); border-color: var(--nexo); color: var(--papel-puro); }
+
+/* ---------- reseñas ---------- */
+
+.seccion--rubor { background: var(--rubor); }
+
+.seccion__nota { display: flex; align-items: center; gap: .5rem; color: var(--tinta); }
+
+.resenas {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(340px, 84%);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--nexo) transparent;
+}
+
+.resena {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    background: var(--papel-puro);
+    border-radius: var(--radio);
+    scroll-snap-align: start;
+}
+
+.resena__texto { flex: 1; font-size: 1.05rem; line-height: 1.55; }
+
+.resena__autor { display: flex; align-items: center; gap: .85rem; font-size: .95rem; }
+
+/* El avatar es un aro del logotipo con la inicial adentro */
+.resena__avatar {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--nexo);
+    border-radius: 50%;
+    font-family: var(--display);
+    font-weight: 700;
+}
+
+.resena__dato { display: block; color: var(--tinta-suave); font-size: .85rem; line-height: 1.45; }
+
+.resena__dato a { color: var(--tinta); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- cierre de la portada ---------- */
+
+.cierre {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.cierre__titulo { font-size: clamp(2rem, 5vw, 3.3rem); }
+
+.cierre__texto { margin: .75rem 0 1.75rem; color: var(--tinta-suave); }
+
+/* ---------- ficha de producto ---------- */
+
+.ficha__nota {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+    font-size: .92rem;
+    color: var(--tinta-suave);
+}
+
+.ficha__nota:hover { color: var(--tinta); text-decoration: underline; }
+
+.garantias {
+    display: grid;
+    gap: .9rem;
+    margin-top: 2rem;
+    font-size: .95rem;
+    color: var(--tinta-suave);
+}
+
+.garantias li { display: flex; gap: .8rem; align-items: flex-start; }
+
+.garantias i { font-size: 1.35rem; color: var(--nexo); }
+
+.garantias strong { color: var(--tinta); font-weight: 600; }
+
+.compra-fija { display: none; }
+
+/* ---------- carrito: envío gratis ---------- */
+
+.envio {
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    background: var(--papel-puro);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+}
+
+.envio__texto { margin-bottom: .7rem; font-size: .95rem; }
+
+.envio__barra {
+    height: 8px;
+    background: var(--rubor);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.envio__barra span {
+    display: block;
+    height: 100%;
+    background: var(--nexo);
+    border-radius: 100px;
+    transition: width .5s var(--curva);
+}
+
+.resumen__seguro {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .85rem;
+    color: rgba(250, 250, 250, .6);
+}
+
+/* ---------- aviso con enlace al carrito ---------- */
+
+.mensajito.visible { pointer-events: auto; }
+
+.mensajito__enlace {
+    margin-left: .4rem;
+    padding-block: .15rem;
+    font-family: var(--display);
+    font-weight: 600;
+    border-bottom: 2px solid var(--nexo);
+    white-space: nowrap;
+}
+
+/* ---------- adaptable ---------- */
+
+@media (max-width: 980px) {
+    .confianza { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+    .anuncio { font-size: .8rem; }
+
+    .anuncio__extra { display: none; }
+
+    .carrusel { padding-inline: 1rem; }
+
+    .carrusel__pista, .diapo--papel { border-radius: 22px; }
+
+    .diapo {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: .5rem;
+        min-height: 0;
+        padding: 1.5rem 1.4rem 1.75rem;
+    }
+
+    /* En el teléfono la imagen va arriba, chica, y el texto y los botones
+       quedan a la mano del pulgar. */
+    .diapo__marca { order: -1; max-width: 210px; }
+
+    .diapo__titulo { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
+
+    .diapo__apoyo { margin: .9rem 0 1.4rem; font-size: 1rem; }
+
+    .diapo__precio { font-size: 1.7rem; margin-top: .8rem; }
+
+    .diapo__acciones { flex-direction: column; }
+
+    .diapo__acciones .boton { width: 100%; }
+
+    .carrusel__flecha { display: none; }
+
+    .confianza { gap: .9rem 1rem; padding-block: 1.25rem; font-size: .82rem; }
+
+    .confianza li { gap: .45rem; }
+
+    /* Dos columnas: se ven cuatro piezas por pantalla en lugar de una */
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .85rem; }
+
+    .pieza__visual { margin-bottom: .7rem; }
+
+    .pieza__oferta, .pieza__sello { top: .5rem; font-size: .7rem; padding: .2rem .55rem; }
+    .pieza__oferta { left: .5rem; }
+    .pieza__sello { right: .5rem; }
+
+    .pieza__nota { font-size: .75rem; gap: .25rem; }
+    .pieza__nota .estrellas i { font-size: .8rem; }
+
+    .pieza__nombre { font-size: .95rem; }
+
+    .pieza__precio { flex-wrap: wrap; gap: 0 .45rem; margin-bottom: .7rem; }
+    .pieza__precio strong { font-size: 1.05rem; }
+    .pieza__precio del { font-size: .8rem; }
+
+    .pieza__agregar { padding: .7rem .5rem; font-size: .88rem; min-height: 44px; }
+
+    .pieza__extra { display: none; }
+
+    /* Categorías como tres discos chicos en una fila */
+    .categorias { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+
+    .categoria { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .6rem; }
+
+    .categoria__disco { max-width: 96px; }
+
+    .categoria__nombre { display: block; font-size: 1rem; }
+
+    .categoria__conteo { font-size: .8rem; }
+
+    /* Filtros en una sola fila deslizable */
+    .filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        scrollbar-width: none;
+    }
+
+    .filtro { flex: none; min-height: 44px; }
+
+    .ficha__acciones .boton { width: 100%; }
+
+    /* Barra de compra fija en la ficha: el botón siempre a la mano */
+    .compra-fija {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+        background: var(--papel-puro);
+        border-top: 1px solid var(--linea);
+        box-shadow: 0 -10px 30px rgba(26, 26, 26, .08);
+    }
+
+    .compra-fija > div { min-width: 0; }
+
+    .compra-fija__nombre {
+        font-size: .8rem;
+        color: var(--tinta-suave);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .compra-fija__precio { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+
+    .compra-fija .boton { flex: none; padding: .8rem 1.4rem; }
+
+    body:has(.compra-fija) { padding-bottom: 5rem; }
+
+    body:has(.compra-fija) .mensajito { bottom: 5.5rem; }
+
+    /* El total del carrito se queda pegado abajo mientras revisas las piezas */
+    .resumen {
+        position: sticky;
+        bottom: .75rem;
+        z-index: 50;
+        gap: .9rem;
+        padding: 1.1rem 1.25rem;
+        box-shadow: 0 12px 30px rgba(26, 26, 26, .25);
+    }
+
+    .resumen__total { font-size: 1.6rem; }
+
+    .resumen__seguro { display: none; }
+
+    .mensajito {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        border-radius: 18px;
+    }
+
+    .mensajito__enlace { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .diapo__aro, .diapo__pieza { transform: none !important; opacity: 1 !important; }
 }

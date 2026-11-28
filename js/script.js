@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", function () {
   aparicionAlDesplazar();
   filtrosDeCategoria();
   atajosDeCategoria();
+  carrusel();
+  cuentaRegresiva();
 });
 
 /* ---------- encabezado ---------- */
@@ -167,7 +169,7 @@ function avisar(texto) {
   caja.classList.add("visible");
 
   clearTimeout(temporizadorAviso);
-  temporizadorAviso = setTimeout(() => caja.classList.remove("visible"), 2600);
+  temporizadorAviso = setTimeout(() => caja.classList.remove("visible"), 4200);
 }
 
 /* ---------- carrito ---------- */
@@ -194,6 +196,11 @@ function addProducto(id, nombre) {
         return;
       }
       actualizaContador(data.numero);
+      // En el carrito la pieza nueva tiene que aparecer en la lista.
+      if (document.getElementById("lineas_carrito") || document.querySelector(".pagina .sin-nada")) {
+        location.reload();
+        return;
+      }
       avisar(nombre ? nombre + " va en tu carrito" : "Se agregó a tu carrito");
     })
     .catch(() => avisar("No pudimos agregarla. Revisa tu conexión"));
@@ -226,6 +233,8 @@ function actualizaCantidad(cantidad, id) {
 
       const piezas = document.getElementById("conteo_piezas");
       if (piezas) piezas.textContent = data.numero;
+
+      envioGratis(data.total_num);
 
       actualizaContador(data.numero);
     })
@@ -327,4 +336,110 @@ function existeEmail(email) {
       if (aviso) aviso.textContent = data.ok ? "Ese correo ya está registrado" : "";
     })
     .catch(() => {});
+}
+
+/* ---------- carrusel de portada ---------- */
+
+/*
+ * La pista es un contenedor con scroll-snap: el deslizamiento con el dedo lo
+ * resuelve el navegador. Aquí solo van los puntos, las flechas y el avance
+ * automático, que se detiene en cuanto la persona toca el carrusel.
+ */
+function carrusel() {
+  const pista = document.getElementById("carrusel_pista");
+  const puntos = document.getElementById("carrusel_puntos");
+  if (!pista || !puntos) return;
+
+  const diapos = Array.from(pista.children);
+  let actual = 0;
+  let automatico = null;
+
+  diapos.forEach((diapo, i) => {
+    const punto = document.createElement("button");
+    punto.type = "button";
+    punto.className = "carrusel__punto";
+    punto.setAttribute("aria-label", "Ir a la diapositiva " + (i + 1));
+    punto.addEventListener("click", () => { detener(); ir(i); });
+    puntos.appendChild(punto);
+  });
+
+  const ir = (i) => {
+    const destino = (i + diapos.length) % diapos.length;
+    pista.scrollTo({ left: diapos[destino].offsetLeft - pista.offsetLeft, behavior: REDUCIR_MOVIMIENTO ? "auto" : "smooth" });
+  };
+
+  const marcar = () => {
+    actual = Math.round(pista.scrollLeft / pista.clientWidth);
+    puntos.querySelectorAll(".carrusel__punto").forEach((p, i) => {
+      p.classList.toggle("activo", i === actual);
+      p.setAttribute("aria-current", i === actual ? "true" : "false");
+    });
+    diapos.forEach((d, i) => d.classList.toggle("activa", i === actual));
+  };
+
+  const detener = () => { clearInterval(automatico); automatico = null; };
+
+  document.querySelectorAll("[data-carrusel]").forEach((flecha) => {
+    flecha.addEventListener("click", () => { detener(); ir(actual + Number(flecha.dataset.carrusel)); });
+  });
+
+  pista.addEventListener("scroll", marcar, { passive: true });
+  ["pointerdown", "touchstart", "focusin", "keydown"].forEach((ev) =>
+    pista.addEventListener(ev, detener, { passive: true })
+  );
+  marcar();
+
+  // Con movimiento reducido no avanza solo: la persona decide cuándo cambiar.
+  if (!REDUCIR_MOVIMIENTO && diapos.length > 1) {
+    automatico = setInterval(() => ir(actual + 1), 6500);
+  }
+}
+
+/* ---------- cuenta regresiva de la oferta semanal ---------- */
+
+// La oferta vence el domingo a las 23:59 de la hora local; cada lunes empieza otra.
+function cuentaRegresiva() {
+  const marcas = document.querySelectorAll("[data-cuenta]");
+  if (!marcas.length) return;
+
+  const pintar = () => {
+    const ahora = new Date();
+    const fin = new Date(ahora);
+    fin.setDate(ahora.getDate() + ((7 - ahora.getDay()) % 7));
+    fin.setHours(23, 59, 59, 0);
+
+    const resta = Math.max(0, fin - ahora);
+    const dias = Math.floor(resta / 86400000);
+    const horas = Math.floor((resta % 86400000) / 3600000);
+    const minutos = Math.floor((resta % 3600000) / 60000);
+
+    const texto = dias > 0
+      ? dias + (dias === 1 ? " día " : " días ") + horas + " h"
+      : horas + " h " + minutos + " min";
+    marcas.forEach((m) => (m.textContent = texto));
+  };
+
+  pintar();
+  setInterval(pintar, 30000);
+}
+
+/* ---------- barra de envío gratis del carrito ---------- */
+
+function envioGratis(total) {
+  const caja = document.getElementById("envio");
+  if (!caja || typeof total !== "number") return;
+
+  const meta = Number(caja.dataset.meta);
+  const falta = Math.max(0, meta - total);
+  const texto = document.getElementById("envio_texto");
+  const relleno = document.getElementById("envio_relleno");
+  const barra = caja.querySelector("[role=progressbar]");
+
+  if (texto) {
+    texto.innerHTML = falta > 0
+      ? "Te faltan <strong>$" + falta.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "</strong> para el envío gratis."
+      : "<strong>Tu pedido ya tiene envío gratis.</strong>";
+  }
+  if (relleno) relleno.style.width = Math.min(100, (total / meta) * 100) + "%";
+  if (barra) barra.setAttribute("aria-valuenow", Math.round(Math.min(total, meta)));
 }
