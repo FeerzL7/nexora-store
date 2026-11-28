@@ -1,16 +1,18 @@
 <?php
 class Database
 {
-    private $hostname = "localhost";
+    private $hostname = "127.0.0.1";
+    // XAMPP MariaDB en 3309: en esta laptop el 3306 lo ocupa el servicio MySQL80.
+    private $port     = "3309";
     private $database = "tienda_ropa";
     private $username = "root";
-    private $password = "root";
+    private $password = "";
     private $charset  = "utf8mb4";
 
     function conectar()
     {
         try {
-            $conexion = "mysql:host=" . $this->hostname .
+            $conexion = "mysql:host=" . $this->hostname . ";port=" . $this->port .
                 ";dbname=" . $this->database .
                 ";charset=" . $this->charset;
 
