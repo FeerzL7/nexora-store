@@ -220,7 +220,7 @@ lugar de morir a media cabecera.
 ## 14. Lo que sigue pendiente
 
 - No hay pasarela de pago ni tabla de pedidos: `realizarpago.php` cierra en el
-  resumen.
+  resumen. Los pasos para conectar Stripe están en `GUIA_STRIPE.md`.
 - Falta CSRF en formularios y endpoints del carrito.
 - El registro genera un token de activación pero activa la cuenta de inmediato.
 - `config/basededatos.php` trae las credenciales en texto plano.

@@ -77,9 +77,17 @@ $titulo = 'Resumen de tu compra | NEXORA';
             Usamos tus datos solo para procesar, enviar y dar seguimiento a tu pedido;
             consulta el <a href="ayuda.php#privacidad">aviso de privacidad</a>.
         </p>
-        <p class="enlace-apoyo">
-            El cobro con tarjeta por Stripe todavía no está conectado: este es el último paso disponible por ahora.
-        </p>
+        <?php if (filter_input(INPUT_GET, 'error') === 'pago') { ?>
+            <div class="aviso">No pudimos abrir la página de pago. Inténtalo de nuevo en un momento.</div>
+        <?php } ?>
+
+        <form action="crear_pago.php" method="post" class="pagar">
+            <button class="boton boton--grande" type="submit">
+                <i class="bx bx-lock-alt" aria-hidden="true"></i>
+                Pagar <?php echo dinero($resumen['total']); ?> con tarjeta
+            </button>
+            <p class="pagar__nota">Pagas en la página segura de Stripe. NEXORA nunca ve los datos de tu tarjeta.</p>
+        </form>
     </main>
 
     <?php include 'footer.php'; ?>

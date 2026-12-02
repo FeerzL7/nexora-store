@@ -63,13 +63,20 @@ $titulo = 'Crear cuenta | NEXORA';
 
     <main class="pagina contenedor">
         <div class="formulario formulario--ancho">
-            <h1 class="pagina__titulo" style="font-size:2rem">Crea tu cuenta</h1>
+            <h1 class="pagina__titulo" style="font-size:2rem"><?php echo $registrado ? 'Tu cuenta quedó lista' : 'Crea tu cuenta'; ?></h1>
 
             <?php mostrarMensajes($errors); ?>
 
             <?php if ($registrado) { ?>
-                <div class="aviso aviso--bien">
-                    Tu cuenta quedó lista. <a href="login.php">Inicia sesión</a> para seguir comprando.
+                <div class="exito">
+                    <p class="exito__texto">
+                        <i class="bx bx-check-circle" aria-hidden="true"></i>
+                        Ya puedes entrar con tu usuario y contraseña para guardar tu carrito y pagar.
+                    </p>
+                    <div class="exito__acciones">
+                        <a class="boton" href="login.php">Iniciar sesión</a>
+                        <a class="boton boton--fantasma" href="index.php#catalogo">Ver el catálogo</a>
+                    </div>
                 </div>
             <?php } else { ?>
                 <form action="registro.php" method="post" autocomplete="off">
@@ -117,9 +124,11 @@ $titulo = 'Crear cuenta | NEXORA';
                 </form>
             <?php } ?>
 
-            <p class="enlace-apoyo">
-                ¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a>.
-            </p>
+            <?php if (!$registrado) { ?>
+                <p class="enlace-apoyo">
+                    ¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a>.
+                </p>
+            <?php } ?>
         </div>
     </main>
 

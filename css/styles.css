@@ -44,7 +44,14 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    /* Columna a toda la altura: en páginas cortas el pie se queda abajo */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
 }
+
+.pie { margin-top: auto; }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -927,6 +934,7 @@ img[src*="image/productos/"]:not([src*=".svg"]) {
 /* ---------- carrusel de portada ---------- */
 
 .carrusel {
+    width: 100%;
     max-width: var(--ancho);
     margin: clamp(.5rem, 2vw, 1.25rem) auto 0;
     padding-inline: var(--gutter);
@@ -1511,3 +1519,34 @@ img[src*="image/productos/"]:not([src*=".svg"]) {
    Si se agregan más productos con fotos altas, pasar el encuadre a un dato del producto. */
 .opcion img[src*="image/productos/3/"]:not([src*=".svg"]),
 .opcion img[src*="image/productos/5/"]:not([src*=".svg"]) { object-position: 50% 62%; transform: scale(2.2); }
+
+/* ---------- cuenta creada ---------- */
+
+.exito { display: grid; gap: 1.5rem; }
+
+.exito__texto {
+    display: flex;
+    gap: .7rem;
+    align-items: flex-start;
+    padding: 1rem 1.15rem;
+    background: #E6F4EC;
+    border-radius: 10px;
+}
+
+.exito__texto i { font-size: 1.5rem; color: #1F8A4C; }
+
+.exito__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+@media (max-width: 760px) {
+    .exito__acciones .boton { width: 100%; }
+}
+
+/* ---------- botón de pago ---------- */
+
+.pagar { display: grid; justify-items: start; gap: .6rem; margin-top: 1.5rem; }
+
+.pagar__nota { font-size: .85rem; color: var(--tinta-suave); }
+
+@media (max-width: 760px) {
+    .pagar .boton { width: 100%; }
+}
