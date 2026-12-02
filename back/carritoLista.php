@@ -66,7 +66,8 @@ function totalCarrito(array $lista)
 /**
  * Desglose del pedido según la política de precios:
  * 10 % por volumen desde tres piezas (los descuentos no se acumulan) y
- * envío gratis desde $900 ya con el descuento; abajo de eso, tarifa fija.
+ * envío gratis cuando los productos suman $900 o más antes del descuento, que
+ * es como lo lee el cliente; abajo de eso, tarifa fija.
  */
 function resumenCarrito(array $lista)
 {
@@ -74,7 +75,7 @@ function resumenCarrito(array $lista)
     $subtotal  = totalCarrito($lista);
     $descuento = $piezas >= PIEZAS_VOLUMEN ? round($subtotal * DESC_VOLUMEN / 100, 2) : 0;
     $mercancia = $subtotal - $descuento;
-    $envio     = ($mercancia >= ENVIO_GRATIS || !$lista) ? 0 : COSTO_ENVIO;
+    $envio     = ($subtotal >= ENVIO_GRATIS || !$lista) ? 0 : COSTO_ENVIO;
 
     return [
         'piezas'      => $piezas,
@@ -83,7 +84,7 @@ function resumenCarrito(array $lista)
         'mercancia'   => $mercancia,
         'envio'       => $envio,
         'total'       => $mercancia + $envio,
-        'falta_envio' => max(0, ENVIO_GRATIS - $mercancia),
+        'falta_envio' => max(0, ENVIO_GRATIS - $subtotal),
     ];
 }
 
@@ -141,10 +142,10 @@ function opcionesProducto($id, $prefijo = '')
     $opciones = [];
 
     foreach (is_dir($prefijo . $carpeta) ? scandir($prefijo . $carpeta) : [] as $archivo) {
-        if (preg_match('/^opcion-(\d+)-([a-z0-9-]+?)(--ia)?\.(jpe?g|png|webp)$/i', $archivo, $m)) {
+        if (preg_match('/^opcion-(\d+)-([\p{L}0-9-]+?)(--ia)?\.(jpe?g|png|webp)$/iu', $archivo, $m)) {
             $fecha = @filemtime($prefijo . $carpeta . $archivo);
             $opciones[(int) $m[1]] = [
-                'nombre' => ucfirst(str_replace('-', ' ', strtolower($m[2]))),
+                'nombre' => mb_strtoupper(mb_substr($m[2], 0, 1)) . mb_strtolower(str_replace('-', ' ', mb_substr($m[2], 1))),
                 'imagen' => $prefijo . $carpeta . $archivo . ($fecha ? '?v=' . $fecha : ''),
                 'ia'     => !empty($m[3]),
             ];

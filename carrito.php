@@ -52,8 +52,8 @@ $titulo = 'Tu carrito | NEXORA';
                     <?php } ?>
                 </p>
                 <div class="envio__barra" role="progressbar" aria-label="Avance hacia el envío gratis"
-                     aria-valuemin="0" aria-valuemax="<?php echo ENVIO_GRATIS; ?>" aria-valuenow="<?php echo (int) min($resumen['mercancia'], ENVIO_GRATIS); ?>">
-                    <span id="envio_relleno" style="width: <?php echo round(min(1, $resumen['mercancia'] / ENVIO_GRATIS) * 100); ?>%"></span>
+                     aria-valuemin="0" aria-valuemax="<?php echo ENVIO_GRATIS; ?>" aria-valuenow="<?php echo (int) min($resumen['subtotal'], ENVIO_GRATIS); ?>">
+                    <span id="envio_relleno" style="width: <?php echo round(min(1, $resumen['subtotal'] / ENVIO_GRATIS) * 100); ?>%"></span>
                 </div>
             </div>
 

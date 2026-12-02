@@ -1,8 +1,9 @@
 -- ============================================================
 -- NEXORA - catálogo de arranque
 -- Las doce piezas cotizadas en el Estudio Técnico (Unidad 3, Tabla 3) y
--- usadas en el Plan de Negocios (Tabla 3). Sustituye al catálogo ilustrativo
--- de la política de precios (Unidad 2).
+-- usadas en el Plan de Negocios (Tabla 3), salvo las piezas 1, 3, 4 y 5: se sustituyeron para tener foto publicada y una
+-- línea de ropa completa (superior e inferior de hombre y de mujer, y vestido),
+-- con la misma regla de precio. Ver PRECIOS.md.
 -- Precio = costo ÷ (1 − margen de la línea): 45 % ropa, 50 % accesorios,
 -- 55 % joyería, redondeado hacia arriba a terminación en 9. Precios con IVA.
 -- Sin descuentos por pieza: los descuentos son por pedido (volumen, primer
@@ -17,25 +18,25 @@ ALTER TABLE productos AUTO_INCREMENT = 1;
 
 INSERT INTO productos (id, nombre, descripcion, precio, descuento, id_categoria, activo) VALUES
 -- Ropa
-(1, 'Playera lisa de algodón peinado',
- '100 % algodón peinado de 200 gramos, cuello redondo y corte recto. La base que combina con todo lo demás del catálogo.',
- 179.00, 0, 1, 1),
+(1, 'Playera boxy de algodón',
+ 'Corte boxy, un poco más amplio del cuerpo, en algodón de alta calidad. Los colores van según existencia: confírmalo por WhatsApp antes de pedir.',
+ 209.00, 0, 1, 1),
 
 (2, 'Sweater juvenil Cora',
  'Sweater de punto para los días frescos, confeccionado en Moroleón, Guanajuato. Escríbenos por WhatsApp y te pasamos las medidas de cada talla.',
  439.00, 0, 1, 1),
 
-(3, 'Top juvenil',
- 'Top de moda juvenil confeccionado en Moroleón, Guanajuato. Funciona solo o debajo de una chamarra del catálogo.',
- 419.00, 0, 1, 1),
+(3, 'Pantalón wide leg de mezclilla',
+ 'Jean de tiro alto y pierna amplia que alarga la figura. Marca mexicana Balam Denim (Zapopan, Jalisco). Tallas 0 a 13; la composición exacta de la tela te la confirmamos por WhatsApp.',
+ 399.00, 0, 1, 1),
 
-(4, 'Chamarra Diana',
- 'Chamarra unitalla confeccionada en Moroleón, Guanajuato. Ponla sobre una playera o un top y el atuendo queda listo.',
- 419.00, 0, 1, 1),
+(4, 'Vestido navideño',
+ 'Vestido juvenil de punto, manga larga, con grabado de motivos navideños. Confeccionado en Moroleón, Guanajuato. Edición de temporada.',
+ 559.00, 0, 1, 1),
 
-(5, 'Chamarra Mina',
- 'Chamarra unitalla confeccionada en Moroleón, Guanajuato. Si no sabes cómo te va a quedar, pregúntanos por WhatsApp antes de pedirla.',
- 499.00, 0, 1, 1),
+(5, 'Pantalón slim para hombre',
+ 'Corte slim que estiliza sin apretar, para looks casuales o semiformales. Línea B Basic de la marca mexicana Balam Denim (Zapopan, Jalisco). Tallas 28 a 38; la composición de la tela te la confirmamos por WhatsApp.',
+ 619.00, 0, 1, 1),
 
 -- Accesorios
 (6, 'Lentes de sol ovalados',

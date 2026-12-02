@@ -36,7 +36,7 @@ $descripcion = 'Envíos, cambios, promociones, términos y aviso de privacidad d
         <section class="ayuda__tema" id="envios">
             <h2>Envíos y entregas</h2>
             <p>Enviamos a todo México por Estafeta terrestre. Tu pedido llega en <strong>3 a 7 días hábiles</strong>, según tu zona.</p>
-            <p>El envío es <strong>gratis en pedidos de <?php echo dinero(ENVIO_GRATIS); ?> o más</strong>. Si tu pedido no llega a ese monto, el envío cuesta <?php echo dinero(COSTO_ENVIO); ?> y lo ves en el carrito antes de pagar.</p>
+            <p>El envío es <strong>gratis en pedidos de <?php echo dinero(ENVIO_GRATIS); ?> o más</strong> en productos, antes de descuentos. Si tu pedido no llega a ese monto, el envío cuesta <?php echo dinero(COSTO_ENVIO); ?> y lo ves en el carrito antes de pagar.</p>
             <p>Empacamos desde Nueva Rosita, Coahuila, y llevamos los paquetes a la paquetería dos veces por semana. Antes de empacar revisamos cada pieza: costuras, broches y etiqueta.</p>
         </section>
 
@@ -54,7 +54,7 @@ $descripcion = 'Envíos, cambios, promociones, términos y aviso de privacidad d
         <section class="ayuda__tema" id="tallas">
             <h2>Asesoría de talla</h2>
             <p>Comprar ropa sin probártela da miedo: por eso una persona del equipo te ayuda. Escríbenos por WhatsApp antes de comprar y te pasamos las medidas reales de la pieza y cómo combinarla.</p>
-            <p>Las chamarras Diana y Mina son unitalla. Si no sabes cómo te van a quedar, pregúntanos antes de pedirlas.</p>
+            <p>El vestido navideño es de temporada y se surte en lotes pequeños: pregúntanos si hay tu talla antes de pedirlo. Los pantalones vienen en tallas numéricas (0 a 13 en dama y 28 a 38 en caballero); si dudas entre dos, te pasamos las medidas.</p>
         </section>
 
         <section class="ayuda__tema" id="promociones">

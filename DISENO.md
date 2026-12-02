@@ -275,8 +275,9 @@ extra que la ficha muestra como miniaturas. Sin fotos, se usa la ilustración
 
 Las fotos actuales son las que publica cada proveedor (Modalandia, Mayoreo 21 y
 Luxis), consultadas en diciembre de 2026, reducidas a 1000 px y sin metadatos.
-La playera (Trama Store) y las chamarras Diana y Mina (Samva) siguen con
-ilustración porque sus proveedores no publican una foto descargable.
+La playera y las chamarras originales no tenían foto publicada, así que se
+sustituyeron por la playera boxy (Trama Store), el vestido navideño y el sweater
+navideño abierto (Modalandia); ver PRECIOS.md.
 
 **Antes de vender:** las fotos son propiedad de cada proveedor y las de
 Mayoreo 21 llevan su marca de agua. Lo indicado en el Estudio Técnico es
@@ -290,10 +291,13 @@ carpeta (por ejemplo `opcion-2-azul-marino.jpg`). La ficha muestra "Color: …"
 con un disco por opción; al elegirlo cambia la foto grande, y el color viaja al
 carrito y al resumen de pago (`opcionesProducto()` en `back/carritoLista.php`).
 
-- Sweater Cora: Blanco, Rojo, Avena, Negro. Top juvenil: Rojo, Rosa, Blanco.
-  La foto principal (Blanco / Rojo) es la del proveedor, recortada para dejar
-  solo a la modelo con la prenda. Las de los otros colores se generaron con
-  Gemini a partir de esa foto y de la muestra de tela de cada color.
+- Sweater Cora: Blanco, Rojo, Avena, Negro (los últimos tres generados con IA).
+- Pantalón wide leg: Rojo claro, Morado, Verde azulado. Pantalón slim de hombre:
+  Negro, Azul oscuro, Beige, Café. Playera boxy: Arena, Camel, Azul cielo.
+  Vestido navideño: Rojo, Rosa. Todas son fotos reales del proveedor.
+  En el sweater, la foto principal (Blanco) es la del proveedor, recortada para
+  dejar solo a la modelo; las de los otros colores se generaron con Gemini a
+  partir de esa foto y de la muestra de tela de cada color.
 - Los archivos generados con IA llevan el sufijo `--ia` y la ficha muestra un
   aviso visible: "Imagen ilustrativa del color, generada con IA… El tono real
   puede variar". Así se respeta la Tabla 25 del estudio técnico (información

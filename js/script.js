@@ -254,7 +254,7 @@ function actualizaCantidad(cantidad, id) {
       const filaDescuento = document.getElementById("r_fila_descuento");
       if (filaDescuento) filaDescuento.hidden = !data.descuento_num;
 
-      envioGratis(data.mercancia_num);
+      envioGratis(data.subtotal_num);
 
       actualizaContador(data.numero);
     })

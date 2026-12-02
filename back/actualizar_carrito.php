@@ -38,7 +38,7 @@ $datos['descuento']     = '−' . dinero($resumen['descuento']);
 $datos['descuento_num'] = $resumen['descuento'];
 $datos['envio']         = $resumen['envio'] ? dinero($resumen['envio']) : 'Gratis';
 $datos['total']         = dinero($resumen['total']);
-$datos['mercancia_num'] = round($resumen['mercancia'], 2);
+$datos['subtotal_num']  = round($resumen['subtotal'], 2);
 $datos['numero']        = array_sum($_SESSION['carrito']['productos'] ?? []);
 
 foreach ($lista as $linea) {

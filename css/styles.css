@@ -1507,6 +1507,7 @@ img[src*="image/productos/"]:not([src*=".svg"]) {
     transform: scale(1.9);
 }
 
-/* shortcut: encuadre por producto; el top está en el tercio superior de su foto.
+/* shortcut: encuadre por producto; en los pantalones la prenda ocupa la mitad baja de la foto.
    Si se agregan más productos con fotos altas, pasar el encuadre a un dato del producto. */
-.opcion img[src*="image/productos/3/"]:not([src*=".svg"]) { object-position: 50% 26%; transform: scale(2.4); }
+.opcion img[src*="image/productos/3/"]:not([src*=".svg"]),
+.opcion img[src*="image/productos/5/"]:not([src*=".svg"]) { object-position: 50% 62%; transform: scale(2.2); }
