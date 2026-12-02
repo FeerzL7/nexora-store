@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
   filtrosDeCategoria();
   atajosDeCategoria();
   carrusel();
+  galeriaDeProducto();
+  opcionesDeProducto();
 });
 
 /* ---------- encabezado ---------- */
@@ -186,6 +188,14 @@ function actualizaContador(numero) {
 function addProducto(id, nombre) {
   const formData = new FormData();
   formData.append("id", id);
+
+  // En la ficha, el color elegido viaja con el producto (solo el de esa ficha,
+  // no el de las tarjetas de "Combina con").
+  const opcion = document.querySelector('.opciones[data-producto="' + id + '"] .opcion.activa');
+  if (opcion) {
+    formData.append("color", opcion.dataset.nombre);
+    nombre = nombre + " (" + opcion.dataset.nombre + ")";
+  }
 
   fetch("back/carrito.php", { method: "POST", body: formData })
     .then((r) => r.json())
@@ -424,4 +434,56 @@ function envioGratis(total) {
   }
   if (relleno) relleno.style.width = Math.min(100, (total / meta) * 100) + "%";
   if (barra) barra.setAttribute("aria-valuenow", Math.round(Math.min(total, meta)));
+}
+
+/* ---------- galería de la ficha ---------- */
+
+// Cada miniatura cambia la imagen grande; la activa queda marcada.
+function galeriaDeProducto() {
+  const principal = document.getElementById("ficha_imagen");
+  const miniaturas = document.querySelectorAll(".ficha__miniatura");
+  if (!principal || !miniaturas.length) return;
+
+  miniaturas.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      principal.src = boton.dataset.imagen;
+      const aviso = document.getElementById("ficha_aviso_ia");
+      if (aviso) aviso.hidden = true;
+      miniaturas.forEach((b) => {
+        const activa = b === boton;
+        b.classList.toggle("activa", activa);
+        b.setAttribute("aria-pressed", activa ? "true" : "false");
+      });
+    });
+  });
+}
+
+/* ---------- opciones de color de la ficha ---------- */
+
+// Elegir un color cambia la foto grande y el nombre del color.
+function opcionesDeProducto() {
+  const principal = document.getElementById("ficha_imagen");
+  const nombre = document.getElementById("opcion_nombre");
+  const opciones = document.querySelectorAll(".opcion");
+  if (!principal || !opciones.length) return;
+
+  opciones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      principal.src = boton.dataset.imagen;
+      if (nombre) nombre.textContent = boton.dataset.nombre;
+      // Las fotos generadas con IA llevan su aviso visible.
+      const aviso = document.getElementById("ficha_aviso_ia");
+      if (aviso) aviso.hidden = boton.dataset.ia !== "1";
+      opciones.forEach((b) => {
+        const activa = b === boton;
+        b.classList.toggle("activa", activa);
+        b.setAttribute("aria-checked", activa ? "true" : "false");
+      });
+      // La miniatura de vistas deja de estar marcada: lo que se ve es la opción.
+      document.querySelectorAll(".ficha__miniatura").forEach((b) => {
+        b.classList.remove("activa");
+        b.setAttribute("aria-pressed", "false");
+      });
+    });
+  });
 }

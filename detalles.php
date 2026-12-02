@@ -32,16 +32,11 @@ if (!$producto) {
     $descripcion = recorta($producto['descripcion'], 150);
     $final       = precioFinal($producto['precio'], $producto['descuento']);
 
-    // Galería: cualquier otro .webp dentro de la carpeta del producto.
-    $imagenes   = [];
-    $dir_images = 'image/productos/' . (int) $producto['id'] . '/';
-    if (is_dir($dir_images)) {
-        foreach (scandir($dir_images) as $archivo) {
-            if ($archivo !== 'principal.webp' && strtolower(pathinfo($archivo, PATHINFO_EXTENSION)) === 'webp') {
-                $imagenes[] = $dir_images . $archivo;
-            }
-        }
-    }
+    // Galería: portada y vistas extra; con opciones de color, la primera opción
+    // es la que se ve al abrir la ficha.
+    $imagenes = imagenesProducto($producto['id']);
+    $opciones = opcionesProducto($producto['id']);
+    $inicial  = $opciones ? $opciones[0]['imagen'] : $imagenes[0];
 
     $sql = $con->prepare(
         "SELECT id, nombre, precio, descuento, id_categoria
@@ -75,13 +70,24 @@ if (!$producto) {
             <div class="ficha">
                 <div class="ficha__galeria">
                     <div class="ficha__principal">
-                        <img src="<?php echo e(imagenProducto($producto['id'])); ?>"
+                        <img id="ficha_imagen" src="<?php echo e($inicial); ?>"
                              alt="<?php echo e($producto['nombre']); ?>">
                     </div>
-                    <?php if ($imagenes) { ?>
-                        <div class="ficha__miniaturas">
-                            <?php foreach ($imagenes as $img) { ?>
-                                <img src="<?php echo e($img); ?>" alt="<?php echo e($producto['nombre']); ?>" loading="lazy">
+                    <?php if ($opciones) { ?>
+                        <p class="ficha__aviso-ia" id="ficha_aviso_ia"<?php echo $opciones[0]['ia'] ? '' : ' hidden'; ?>>
+                            Imagen ilustrativa del color, generada con IA a partir de la foto del proveedor.
+                            El tono real puede variar; pregúntanos por WhatsApp si tienes dudas.
+                        </p>
+                    <?php } ?>
+                    <?php if (count($imagenes) > 1) { ?>
+                        <div class="ficha__miniaturas" role="group" aria-label="Vistas del producto">
+                            <?php foreach ($imagenes as $i => $img) { ?>
+                                <button type="button" class="ficha__miniatura<?php echo $i ? '' : ' activa'; ?>"
+                                        data-imagen="<?php echo e($img); ?>"
+                                        aria-label="Ver imagen <?php echo $i + 1; ?> de <?php echo count($imagenes); ?>"
+                                        aria-pressed="<?php echo $i ? 'false' : 'true'; ?>">
+                                    <img src="<?php echo e($img); ?>" alt="" loading="lazy">
+                                </button>
                             <?php } ?>
                         </div>
                     <?php } ?>
@@ -104,6 +110,25 @@ if (!$producto) {
                     </p>
 
                     <p class="ficha__descripcion"><?php echo nl2br(e($producto['descripcion'])); ?></p>
+
+                    <?php if ($opciones) { ?>
+                        <div class="opciones" data-producto="<?php echo (int) $producto['id']; ?>">
+                            <p class="opciones__titulo">Color: <strong id="opcion_nombre"><?php echo e($opciones[0]['nombre']); ?></strong></p>
+                            <div class="opciones__lista" role="radiogroup" aria-label="Color">
+                                <?php foreach ($opciones as $i => $op) { ?>
+                                    <button type="button" class="opcion<?php echo $i ? '' : ' activa'; ?>" role="radio"
+                                            aria-checked="<?php echo $i ? 'false' : 'true'; ?>"
+                                            data-imagen="<?php echo e($op['imagen']); ?>"
+                                            data-nombre="<?php echo e($op['nombre']); ?>"
+                                            data-ia="<?php echo $op['ia'] ? '1' : '0'; ?>"
+                                            title="<?php echo e($op['nombre']); ?>">
+                                        <img src="<?php echo e($op['imagen']); ?>" alt="" loading="lazy">
+                                        <span class="solo-lectores"><?php echo e($op['nombre']); ?></span>
+                                    </button>
+                                <?php } ?>
+                            </div>
+                        </div>
+                    <?php } ?>
 
                     <div class="ficha__acciones">
                         <button class="boton boton--grande" type="button"

@@ -265,3 +265,42 @@ El sitio se revisó contra el Plan de Negocios y las Unidades 1 a 4. Se corrigi�
 NEXORA, que la LFPC (art. 76 Bis) pide publicar. Cuando existan, van en el pie y
 en `ayuda.php`. Las ilustraciones de producto son dibujos (`principal.svg`);
 al tener fotos reales se guardan como `principal.webp` y el sitio las prefiere.
+
+## 17. Fotos de producto
+
+Cada producto toma todas las imágenes de `image/productos/<id>/`:
+`principal.jpg` (o `.webp`/`.png`) es la portada y `2.jpg`, `3.jpg`… son vistas
+extra que la ficha muestra como miniaturas. Sin fotos, se usa la ilustración
+`principal.svg`. La lógica está en `imagenesProducto()` de `back/carritoLista.php`.
+
+Las fotos actuales son las que publica cada proveedor (Modalandia, Mayoreo 21 y
+Luxis), consultadas en diciembre de 2026, reducidas a 1000 px y sin metadatos.
+La playera (Trama Store) y las chamarras Diana y Mina (Samva) siguen con
+ilustración porque sus proveedores no publican una foto descargable.
+
+**Antes de vender:** las fotos son propiedad de cada proveedor y las de
+Mayoreo 21 llevan su marca de agua. Lo indicado en el Estudio Técnico es
+sustituirlas por fotos propias tomadas con el aro de luz, o pedir permiso al
+proveedor para usarlas.
+
+### Opciones de color
+
+Un producto con varias opciones lleva archivos `opcion-<n>-<color>.jpg` en su
+carpeta (por ejemplo `opcion-2-azul-marino.jpg`). La ficha muestra "Color: …"
+con un disco por opción; al elegirlo cambia la foto grande, y el color viaja al
+carrito y al resumen de pago (`opcionesProducto()` en `back/carritoLista.php`).
+
+- Sweater Cora: Blanco, Rojo, Avena, Negro. Top juvenil: Rojo, Rosa, Blanco.
+  La foto principal (Blanco / Rojo) es la del proveedor, recortada para dejar
+  solo a la modelo con la prenda. Las de los otros colores se generaron con
+  Gemini a partir de esa foto y de la muestra de tela de cada color.
+- Los archivos generados con IA llevan el sufijo `--ia` y la ficha muestra un
+  aviso visible: "Imagen ilustrativa del color, generada con IA… El tono real
+  puede variar". Así se respeta la Tabla 25 del estudio técnico (información
+  veraz, sin fotos que no correspondan a la pieza). Al tener fotos reales de
+  cada color, basta con guardarlas sin el sufijo y el aviso desaparece solo.
+- Lentes cat eye: Negro y Azul marino (la caja viene surtida).
+
+Corrección: en pantallas de 1024 a 1366 px la foto de la ficha se salía de su
+columna y tapaba el título. La foto va anclada a su recuadro y la rejilla de la
+ficha ya no estira la galería a la altura del texto.

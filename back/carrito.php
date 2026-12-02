@@ -24,6 +24,13 @@ if ($id) {
         $actual = $_SESSION['carrito']['productos'][$id] ?? 0;
         $_SESSION['carrito']['productos'][$id] = min(10, $actual + $cantidad);
 
+        // shortcut: un color por producto en el carrito (el último elegido); para mezclar
+        // colores del mismo producto, el carrito tendría que indexar por producto y color.
+        $color = trim((string) ($_POST['color'] ?? ''));
+        if (in_array($color, array_column(opcionesProducto($id, '../'), 'nombre'), true)) {
+            $_SESSION['carrito']['colores'][$id] = $color;
+        }
+
         $datos['ok']     = true;
         $datos['numero'] = array_sum($_SESSION['carrito']['productos']);
     }

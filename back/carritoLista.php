@@ -35,7 +35,7 @@ function obtenerCarrito($con)
 
         // El producto se dio de baja o ya no existe: se retira del carrito.
         if (!$row) {
-            unset($_SESSION['carrito']['productos'][$id]);
+            unset($_SESSION['carrito']['productos'][$id], $_SESSION['carrito']['colores'][$id]);
             continue;
         }
 
@@ -43,6 +43,7 @@ function obtenerCarrito($con)
         $_SESSION['carrito']['productos'][$id] = $cantidad;
 
         $row['precio_final'] = precioFinal($row['precio'], $row['descuento']);
+        $row['color']        = $_SESSION['carrito']['colores'][$id] ?? null;
         $row['cantidad']     = $cantidad;
         $row['subtotal']     = $row['precio_final'] * $cantidad;
 
@@ -87,21 +88,74 @@ function resumenCarrito(array $lista)
 }
 
 /**
- * Ruta de la imagen principal del producto: la foto real (principal.webp) si
- * existe; si no, la ilustración (principal.svg); si tampoco, la de respaldo.
- * Lleva la fecha del archivo como versión: si sustituyes la foto de un
- * producto, el navegador la vuelve a pedir en vez de servir la vieja.
+ * Todas las imágenes de un producto, portada primero.
+ * Las fotos (.webp, .jpg, .jpeg, .png) de image/productos/<id>/ ganan:
+ * principal.* es la portada y las demás (2.jpg, 3.jpg…) son vistas extra.
+ * Si no hay fotos se usa la ilustración principal.svg, y si tampoco, la de respaldo.
+ * Cada ruta lleva la fecha del archivo como versión para que el navegador no
+ * sirva una copia vieja al sustituir una foto.
  */
-function imagenProducto($id, $prefijo = '')
+function imagenesProducto($id, $prefijo = '')
 {
-    $base = 'image/productos/' . (int) $id . '/principal.';
-    $ruta = 'image/no-photo.webp';
-    foreach (['webp', 'svg'] as $ext) {
-        if (file_exists($prefijo . $base . $ext)) {
-            $ruta = $base . $ext;
-            break;
+    $carpeta = 'image/productos/' . (int) $id . '/';
+    $fotos   = [];
+    $dibujo  = null;
+
+    foreach (is_dir($prefijo . $carpeta) ? scandir($prefijo . $carpeta) : [] as $archivo) {
+        $ext = strtolower(pathinfo($archivo, PATHINFO_EXTENSION));
+        if (in_array($ext, ['webp', 'jpg', 'jpeg', 'png'], true) && strpos($archivo, 'opcion-') !== 0) {
+            $fotos[] = $archivo;
+        } elseif ($archivo === 'principal.svg') {
+            $dibujo = $archivo;
         }
     }
-    $fecha = @filemtime($prefijo . $ruta);
-    return $prefijo . $ruta . ($fecha ? '?v=' . $fecha : '');
+
+    // Portada primero; el resto en orden natural (2, 3, 10…).
+    usort($fotos, function ($a, $b) {
+        $pa = strpos($a, 'principal.') === 0;
+        $pb = strpos($b, 'principal.') === 0;
+        return $pa === $pb ? strnatcasecmp($a, $b) : ($pa ? -1 : 1);
+    });
+
+    $rutas = array_map(fn($f) => $carpeta . $f, $fotos ?: ($dibujo ? [$dibujo] : []));
+    if (!$rutas) {
+        $rutas = ['image/no-photo.webp'];
+    }
+
+    return array_map(function ($ruta) use ($prefijo) {
+        $fecha = @filemtime($prefijo . $ruta);
+        return $prefijo . $ruta . ($fecha ? '?v=' . $fecha : '');
+    }, $rutas);
+}
+
+/**
+ * Opciones de color o modelo de un producto, en orden: archivos
+ * image/productos/<id>/opcion-<n>-<nombre>.jpg, por ejemplo opcion-2-azul-marino.jpg.
+ * El sufijo --ia (opcion-2-rojo--ia.jpg) marca una imagen generada con IA: la
+ * ficha lo avisa al cliente, como pide la Tabla 25 del estudio técnico.
+ * Devuelve [['nombre' => 'Azul marino', 'imagen' => ruta, 'ia' => false], ...].
+ */
+function opcionesProducto($id, $prefijo = '')
+{
+    $carpeta  = 'image/productos/' . (int) $id . '/';
+    $opciones = [];
+
+    foreach (is_dir($prefijo . $carpeta) ? scandir($prefijo . $carpeta) : [] as $archivo) {
+        if (preg_match('/^opcion-(\d+)-([a-z0-9-]+?)(--ia)?\.(jpe?g|png|webp)$/i', $archivo, $m)) {
+            $fecha = @filemtime($prefijo . $carpeta . $archivo);
+            $opciones[(int) $m[1]] = [
+                'nombre' => ucfirst(str_replace('-', ' ', strtolower($m[2]))),
+                'imagen' => $prefijo . $carpeta . $archivo . ($fecha ? '?v=' . $fecha : ''),
+                'ia'     => !empty($m[3]),
+            ];
+        }
+    }
+    ksort($opciones);
+    return array_values($opciones);
+}
+
+/** Imagen de portada del producto (la primera de su galería). */
+function imagenProducto($id, $prefijo = '')
+{
+    return imagenesProducto($id, $prefijo)[0];
 }

@@ -39,11 +39,11 @@ INSERT INTO productos (id, nombre, descripcion, precio, descuento, id_categoria,
 
 -- Accesorios
 (6, 'Lentes de sol ovalados',
- 'Montura ovalada para el sol de todos los días. Completan el atuendo sin robarle protagonismo.',
+ 'Micas ovaladas en tono rosa, sin armazón y con patas metálicas doradas. Completan el atuendo sin robarle protagonismo.',
  199.00, 0, 2, 1),
 
 (7, 'Lentes de sol cat eye',
- 'Montura cat eye con las puntas hacia arriba. El accesorio más accesible del catálogo.',
+ 'Montura cat eye con las puntas hacia arriba. Llegan en colores surtidos: pregúntanos por WhatsApp cuáles hay antes de pedir.',
  109.00, 0, 2, 1),
 
 -- Joyería de acero inoxidable 316L

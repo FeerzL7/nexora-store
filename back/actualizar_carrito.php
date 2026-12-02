@@ -22,7 +22,7 @@ if ($action === 'agregar' && $id) {
     }
 } elseif ($action === 'eliminar' && $id) {
     if (isset($_SESSION['carrito']['productos'][$id])) {
-        unset($_SESSION['carrito']['productos'][$id]);
+        unset($_SESSION['carrito']['productos'][$id], $_SESSION['carrito']['colores'][$id]);
         $datos['ok'] = true;
     }
 }

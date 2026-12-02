@@ -72,6 +72,7 @@ $titulo = 'Tu carrito | NEXORA';
                             </a>
                             <p class="linea__unitario">
                                 <?php echo PRECIO . number_format($producto['precio_final'], 2, '.', ','); ?> por pieza
+                                <?php if ($producto['color']) { ?><br>Color: <?php echo e($producto['color']); ?><?php } ?>
                             </p>
                         </div>
 

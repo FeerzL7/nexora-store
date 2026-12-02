@@ -4,7 +4,8 @@ No son fotos: son siluetas de una sola tinta (negro carbón) con un acento en
 rojo NEXORA, sobre fondo transparente. Se escriben como SVG, que el navegador
 muestra tal cual, sin dependencias para convertirlas.
 
-Cuando haya fotos reales, guárdalas como image/productos/<id>/principal.webp:
+Cuando haya fotos reales, guárdalas como image/productos/<id>/principal.jpg (o .webp)
+y las vistas extra como 2.jpg, 3.jpg...;
 el sitio prefiere la foto y solo usa el dibujo si no la encuentra.
 Uso: python generar_productos.py
 """

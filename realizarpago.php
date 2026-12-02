@@ -44,6 +44,7 @@ $titulo = 'Resumen de tu compra | NEXORA';
                         <p class="linea__unitario">
                             <?php echo (int) $producto['cantidad']; ?> ×
                             <?php echo PRECIO . number_format($producto['precio_final'], 2, '.', ','); ?>
+                            <?php if ($producto['color']) { ?><br>Color: <?php echo e($producto['color']); ?><?php } ?>
                         </p>
                     </div>
                     <div></div>
