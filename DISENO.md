@@ -121,6 +121,8 @@ tabla a renglones con miniatura. Login y registro tienen formularios propios.
 
 ## 6. Catálogo propio
 
+> Sustituido en la sección 16 por el catálogo cotizado de la Unidad 3.
+
 Los nueve productos Nike, Adidas y Air Jordan se sustituyeron por doce piezas
 de NEXORA repartidas en las tres categorías: cuatro de ropa, cuatro de
 accesorios y cuatro de joyería, con precios en pesos y descripciones escritas
@@ -229,29 +231,37 @@ lugar de morir a media cabecera.
 
 ## 15. Tercera pasada: elementos para vender más
 
-Se conserva la identidad (aros, rojo nexo, Jost + Inter). Lo nuevo:
+Se conserva la identidad (aros, rojo nexo, Jost + Inter). Lo que quedó:
 
-- **Carrusel en la portada** con tres campañas: la marca, la oferta de la
-  semana (con botón para agregar directo y cuenta regresiva al domingo) y
-  joyería. En el teléfono se desliza con el dedo (`scroll-snap`); avanza solo
-  cada 6.5 s hasta que la persona lo toca. Los aros se separan y se enciman al
-  cambiar de diapositiva: es el único movimiento automático de la portada.
-- **Barra de anuncio** con el envío gratis (`ENVIO_GRATIS` en `back/ayudas.php`).
-- **Franja de confianza** bajo la portada: calificación, envío, cambios, pago.
-- **Tarjetas** con estrellas, número de reseñas, sello "Más vendido" y botón sólido.
-- **Reseñas** deslizables en la portada y en cada ficha (`back/resenas.php`).
-- **Ficha**: calificación, fecha estimada de entrega, garantías y una barra fija
-  de "Agregar" en el teléfono.
-- **Carrito**: barra de avance al envío gratis que se actualiza sin recargar,
-  sugerencias "Agrega también" y total fijo abajo en el teléfono.
-- **Aviso** al agregar con enlace "Ver carrito".
+- **Carrusel en la portada** con tres mensajes: la marca, el 15 % del primer
+  pedido y la joyería de acero 316L. En el teléfono se desliza con el dedo
+  (`scroll-snap`); avanza solo cada 6.5 s hasta que la persona lo toca. Los aros
+  se separan y se enciman al cambiar de diapositiva.
+- **Barra de anuncio** con el envío gratis desde $900.
+- **Franja de condiciones** bajo la portada: entrega, envío, cambios y pago.
+- **Tres promesas** del plan de negocios: 3 a 7 días, 30 días, una persona real.
+- **Ficha**: fecha estimada de entrega, asesoría de talla, garantías y una barra
+  fija de "Agregar" en el teléfono.
+- **Carrito**: barra de avance al envío gratis, desglose con el 10 % por volumen
+  y el envío, sugerencias de joyería para llegar a $900 y total fijo en el teléfono.
 - **Mobile**: catálogo a dos columnas, categorías en una fila, filtros
   deslizables, botones de al menos 44 px.
 
-Se corrigieron dos fallos que ya existían: el menú del teléfono, cerrado fuera
-de la pantalla, hacía que el navegador alejara toda la página; y al abrirlo
-tapaba el botón para cerrarlo.
+## 16. Auditoría contra los documentos del proyecto (carpeta CE)
 
-**Importante:** las reseñas, calificaciones, "Más vendido" y "1,236 reseñas"
-son **ficticias** para la demo de la materia. Antes de vender de verdad hay que
-cambiarlas por datos reales o quitarlas.
+El sitio se revisó contra el Plan de Negocios y las Unidades 1 a 4. Se corrigió:
+
+| Incoherencia | Documento | Corrección |
+|---|---|---|
+| El catálogo era el ilustrativo de la Unidad 2 (sudadera, cargo, gorra, cinturón…) | U3 Tabla 3; Plan de Negocios Tabla 3 | Catálogo cotizado de 12 piezas con sus precios |
+| Envío gratis desde $999 | Política de precios, regla 8 | Desde $900, con $99 de tarifa abajo de eso |
+| Entrega en 3 a 5 días | Propuesta de valor | 3 a 7 días hábiles |
+| Reseñas, calificaciones y "Más vendido" inventados | U3 Tabla 25: solo promesas verificables | Eliminados; en su lugar, las tres promesas |
+| Oferta semanal con cuenta regresiva y descuentos por pieza | Política de precios, reglas 3 a 5 | Descuentos por pedido: volumen automático; primer pedido y estudiante al confirmar |
+| Sin términos, procedimiento de cambios ni aviso de privacidad | U3 tablas 25 y 27 | Página `ayuda.php` y aviso simplificado en registro y pago |
+| "Joyeria" sin acento | Manual de marca | "Joyería" |
+
+**Pendiente:** los documentos no definen teléfono, correo ni WhatsApp propios de
+NEXORA, que la LFPC (art. 76 Bis) pide publicar. Cuando existan, van en el pie y
+en `ayuda.php`. Las ilustraciones de producto son dibujos (`principal.svg`);
+al tener fotos reales se guardan como `principal.webp` y el sitio las prefiere.

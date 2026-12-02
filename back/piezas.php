@@ -9,7 +9,6 @@ function pintarPieza(array $row)
     $final   = precioFinal($row['precio'], $row['descuento']);
     $oferta  = $row['descuento'] > 0;
     $enlace  = 'detalles.php?id=' . $id;
-    [$nota, $resenas] = calificacion($id);
     ?>
     <article class="pieza aparece" data-categoria="<?php echo (int) $row['id_categoria']; ?>">
         <a class="pieza__visual" href="<?php echo $enlace; ?>">
@@ -20,15 +19,7 @@ function pintarPieza(array $row)
             <?php if ($oferta) { ?>
                 <span class="pieza__oferta">-<?php echo (int) $row['descuento']; ?>%</span>
             <?php } ?>
-            <?php if (esMasVendido($id)) { ?>
-                <span class="pieza__sello">Más vendido</span>
-            <?php } ?>
         </a>
-
-        <p class="pieza__nota">
-            <?php echo estrellas($nota); ?>
-            <span><?php echo number_format($nota, 1); ?> <span class="pieza__resenas">(<?php echo $resenas; ?>)</span></span>
-        </p>
 
         <h3 class="pieza__nombre"><a href="<?php echo $enlace; ?>"><?php echo e($row['nombre']); ?></a></h3>
 

@@ -3,7 +3,6 @@ require 'config/config.php';
 require 'config/basededatos.php';
 require 'back/carritoLista.php';
 require 'back/piezas.php';
-require 'back/resenas.php';
 
 $db  = new Database();
 $con = $db->conectar();
@@ -52,12 +51,7 @@ if (!$producto) {
     $sql->execute([$producto['id_categoria'], $producto['id']]);
     $relacionados = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-    [$nota, $num_resenas] = calificacion($producto['id']);
     [$llega_desde, $llega_hasta] = fechaEntrega();
-
-    // Reseñas de esta pieza primero; si no hay suficientes, se completan con otras.
-    $resenas = array_filter(RESENAS, fn($r) => (int) $r['producto'] === (int) $producto['id']);
-    $resenas = array_slice(array_merge($resenas, array_diff_key(RESENAS, $resenas)), 0, 3);
 }
 ?>
 <!DOCTYPE html>
@@ -101,11 +95,6 @@ if (!$producto) {
 
                     <h1 class="ficha__titulo"><?php echo e($producto['nombre']); ?></h1>
 
-                    <a class="ficha__nota" href="#resenas">
-                        <?php echo estrellas($nota); ?>
-                        <?php echo number_format($nota, 1); ?> de 5, <?php echo $num_resenas; ?> reseñas
-                    </a>
-
                     <p class="ficha__precio">
                         <?php echo PRECIO . number_format($final, 2, '.', ','); ?>
                         <?php if ($producto['descuento'] > 0) { ?>
@@ -128,27 +117,14 @@ if (!$producto) {
                         <li>
                             <i class="bx bxs-truck" aria-hidden="true"></i>
                             <span>Llega entre el <strong><?php echo e($llega_desde); ?></strong> y el <strong><?php echo e($llega_hasta); ?></strong>.
-                            <?php if ($final >= ENVIO_GRATIS) { ?>
-                                Esta pieza ya tiene envío gratis.
-                            <?php } else { ?>
-                                Envío gratis desde <?php echo dinero(ENVIO_GRATIS); ?>.
-                            <?php } ?></span>
+                            Envío gratis desde <?php echo dinero(ENVIO_GRATIS); ?>; abajo de eso cuesta <?php echo dinero(COSTO_ENVIO); ?>.</span>
                         </li>
-                        <li><i class="bx bx-refresh" aria-hidden="true"></i><span>Si no te queda, la cambias gratis durante 30 días.</span></li>
-                        <li><i class="bx bx-lock-alt" aria-hidden="true"></i><span>Pago protegido: nunca vemos los datos de tu tarjeta.</span></li>
+                        <li><i class="bx bx-message-rounded-dots" aria-hidden="true"></i><span>¿Dudas con la talla? Te asesoramos por WhatsApp de lunes a sábado, de 10:00 a 20:00.</span></li>
+                        <li><i class="bx bx-refresh" aria-hidden="true"></i><span>Si no te queda, la cambias o la devuelves sin costo durante 30 días.</span></li>
+                        <li><i class="bx bx-lock-alt" aria-hidden="true"></i><span>Pago con tarjeta por Stripe: nunca vemos ni guardamos los datos de tu tarjeta.</span></li>
                     </ul>
                 </div>
             </div>
-
-            <section class="seccion" id="resenas">
-                <div class="seccion__encabezado">
-                    <h2 class="seccion__titulo">Reseñas</h2>
-                    <p class="seccion__apoyo seccion__nota">
-                        <?php echo estrellas($nota); ?> <?php echo number_format($nota, 1); ?> de 5 en <?php echo $num_resenas; ?> reseñas
-                    </p>
-                </div>
-                <?php pintarResenas($resenas); ?>
-            </section>
 
             <?php if ($relacionados) { ?>
                 <section class="seccion">

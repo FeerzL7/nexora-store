@@ -63,15 +63,44 @@ function totalCarrito(array $lista)
 }
 
 /**
- * Ruta de la imagen principal del producto, con respaldo si no existe.
+ * Desglose del pedido según la política de precios:
+ * 10 % por volumen desde tres piezas (los descuentos no se acumulan) y
+ * envío gratis desde $900 ya con el descuento; abajo de eso, tarifa fija.
+ */
+function resumenCarrito(array $lista)
+{
+    $piezas    = array_sum(array_column($lista, 'cantidad'));
+    $subtotal  = totalCarrito($lista);
+    $descuento = $piezas >= PIEZAS_VOLUMEN ? round($subtotal * DESC_VOLUMEN / 100, 2) : 0;
+    $mercancia = $subtotal - $descuento;
+    $envio     = ($mercancia >= ENVIO_GRATIS || !$lista) ? 0 : COSTO_ENVIO;
+
+    return [
+        'piezas'      => $piezas,
+        'subtotal'    => $subtotal,
+        'descuento'   => $descuento,
+        'mercancia'   => $mercancia,
+        'envio'       => $envio,
+        'total'       => $mercancia + $envio,
+        'falta_envio' => max(0, ENVIO_GRATIS - $mercancia),
+    ];
+}
+
+/**
+ * Ruta de la imagen principal del producto: la foto real (principal.webp) si
+ * existe; si no, la ilustración (principal.svg); si tampoco, la de respaldo.
  * Lleva la fecha del archivo como versión: si sustituyes la foto de un
  * producto, el navegador la vuelve a pedir en vez de servir la vieja.
  */
 function imagenProducto($id, $prefijo = '')
 {
-    $ruta = 'image/productos/' . (int) $id . '/principal.webp';
-    if (!file_exists($prefijo . $ruta)) {
-        $ruta = 'image/no-photo.webp';
+    $base = 'image/productos/' . (int) $id . '/principal.';
+    $ruta = 'image/no-photo.webp';
+    foreach (['webp', 'svg'] as $ext) {
+        if (file_exists($prefijo . $base . $ext)) {
+            $ruta = $base . $ext;
+            break;
+        }
     }
     $fecha = @filemtime($prefijo . $ruta);
     return $prefijo . $ruta . ($fecha ? '?v=' . $fecha : '');

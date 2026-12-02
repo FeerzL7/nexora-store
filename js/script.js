@@ -20,7 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
   filtrosDeCategoria();
   atajosDeCategoria();
   carrusel();
-  cuentaRegresiva();
 });
 
 /* ---------- encabezado ---------- */
@@ -234,7 +233,18 @@ function actualizaCantidad(cantidad, id) {
       const piezas = document.getElementById("conteo_piezas");
       if (piezas) piezas.textContent = data.numero;
 
-      envioGratis(data.total_num);
+      // Desglose del resumen: el servidor ya aplicó el descuento por volumen y el envío.
+      const poner = (id, valor) => {
+        const el = document.getElementById(id);
+        if (el && typeof valor !== "undefined") el.textContent = valor;
+      };
+      poner("r_subtotal", data.subtotal);
+      poner("r_descuento", data.descuento);
+      poner("r_envio", data.envio);
+      const filaDescuento = document.getElementById("r_fila_descuento");
+      if (filaDescuento) filaDescuento.hidden = !data.descuento_num;
+
+      envioGratis(data.mercancia_num);
 
       actualizaContador(data.numero);
     })
@@ -393,34 +403,6 @@ function carrusel() {
   if (!REDUCIR_MOVIMIENTO && diapos.length > 1) {
     automatico = setInterval(() => ir(actual + 1), 6500);
   }
-}
-
-/* ---------- cuenta regresiva de la oferta semanal ---------- */
-
-// La oferta vence el domingo a las 23:59 de la hora local; cada lunes empieza otra.
-function cuentaRegresiva() {
-  const marcas = document.querySelectorAll("[data-cuenta]");
-  if (!marcas.length) return;
-
-  const pintar = () => {
-    const ahora = new Date();
-    const fin = new Date(ahora);
-    fin.setDate(ahora.getDate() + ((7 - ahora.getDay()) % 7));
-    fin.setHours(23, 59, 59, 0);
-
-    const resta = Math.max(0, fin - ahora);
-    const dias = Math.floor(resta / 86400000);
-    const horas = Math.floor((resta % 86400000) / 3600000);
-    const minutos = Math.floor((resta % 3600000) / 60000);
-
-    const texto = dias > 0
-      ? dias + (dias === 1 ? " día " : " días ") + horas + " h"
-      : horas + " h " + minutos + " min";
-    marcas.forEach((m) => (m.textContent = texto));
-  };
-
-  pintar();
-  setInterval(pintar, 30000);
 }
 
 /* ---------- barra de envío gratis del carrito ---------- */

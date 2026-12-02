@@ -957,16 +957,6 @@ h1, h2, h3, h4 {
 
 .diapo__precio + .diapo__apoyo { margin-top: .5rem; }
 
-/* La cuenta regresiva es el dato que empuja la decisión: va en una pastilla roja */
-.cuenta {
-    display: inline-block;
-    padding: .05rem .6rem;
-    background: var(--nexo);
-    color: var(--papel-puro);
-    border-radius: 100px;
-    font-variant-numeric: tabular-nums;
-}
-
 .diapo__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 /* Los dos aros: separados mientras la diapositiva no está a la vista y se
@@ -1073,38 +1063,7 @@ h1, h2, h3, h4 {
 
 .confianza i { font-size: 1.45rem; color: var(--nexo); }
 
-.confianza .estrellas i { font-size: 1rem; }
-
 .confianza strong { color: var(--tinta); font-weight: 600; }
-
-.estrellas { display: inline-flex; gap: 1px; color: var(--nexo); line-height: 1; }
-
-/* ---------- tarjeta de producto: calificación y sello ---------- */
-
-.pieza__nota {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    margin-bottom: .3rem;
-    font-size: .85rem;
-    color: var(--tinta-suave);
-}
-
-.pieza__resenas { opacity: .8; }
-
-.pieza__sello {
-    position: absolute;
-    top: .9rem; right: .9rem;
-    z-index: 2;
-    padding: .3rem .75rem;
-    background: var(--papel-puro);
-    color: var(--tinta);
-    box-shadow: inset 0 0 0 1px var(--linea);
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: .8rem;
-    border-radius: 100px;
-}
 
 /* El botón de compra pasa a ser sólido: es la acción principal de la tarjeta */
 .pieza__agregar {
@@ -1121,54 +1080,32 @@ h1, h2, h3, h4 {
 
 .pieza__agregar:hover { background: var(--nexo); border-color: var(--nexo); color: var(--papel-puro); }
 
-/* ---------- reseñas ---------- */
+/* ---------- promesas ---------- */
 
 .seccion--rubor { background: var(--rubor); }
 
-.seccion__nota { display: flex; align-items: center; gap: .5rem; color: var(--tinta); }
-
-.resenas {
+/* Las tres promesas de la propuesta de valor: la cifra es la promesa misma */
+.promesas {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(340px, 84%);
-    gap: 1.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 1rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--nexo) transparent;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.resena {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.75rem;
-    background: var(--papel-puro);
-    border-radius: var(--radio);
-    scroll-snap-align: start;
+.promesa {
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--nexo);
+    color: var(--tinta-suave);
 }
 
-.resena__texto { flex: 1; font-size: 1.05rem; line-height: 1.55; }
-
-.resena__autor { display: flex; align-items: center; gap: .85rem; font-size: .95rem; }
-
-/* El avatar es un aro del logotipo con la inicial adentro */
-.resena__avatar {
-    flex: none;
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border: 3px solid var(--nexo);
-    border-radius: 50%;
+.promesa__cifra {
+    margin-bottom: .5rem;
     font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--tinta);
 }
-
-.resena__dato { display: block; color: var(--tinta-suave); font-size: .85rem; line-height: 1.45; }
-
-.resena__dato a { color: var(--tinta); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- cierre de la portada ---------- */
 
@@ -1184,17 +1121,6 @@ h1, h2, h3, h4 {
 .cierre__texto { margin: .75rem 0 1.75rem; color: var(--tinta-suave); }
 
 /* ---------- ficha de producto ---------- */
-
-.ficha__nota {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    margin-bottom: 1.25rem;
-    font-size: .92rem;
-    color: var(--tinta-suave);
-}
-
-.ficha__nota:hover { color: var(--tinta); text-decoration: underline; }
 
 .garantias {
     display: grid;
@@ -1309,12 +1235,7 @@ h1, h2, h3, h4 {
 
     .pieza__visual { margin-bottom: .7rem; }
 
-    .pieza__oferta, .pieza__sello { top: .5rem; font-size: .7rem; padding: .2rem .55rem; }
-    .pieza__oferta { left: .5rem; }
-    .pieza__sello { right: .5rem; }
-
-    .pieza__nota { font-size: .75rem; gap: .25rem; }
-    .pieza__nota .estrellas i { font-size: .8rem; }
+    .pieza__oferta { top: .5rem; left: .5rem; font-size: .7rem; padding: .2rem .55rem; }
 
     .pieza__nombre { font-size: .95rem; }
 
@@ -1409,4 +1330,76 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
     .diapo__aro, .diapo__pieza { transform: none !important; opacity: 1 !important; }
+}
+
+/* ============================================================
+   21. Desglose del carrito y página de ayuda
+   ============================================================ */
+
+.resumen__desglose {
+    flex-basis: 100%;
+    display: grid;
+    gap: .35rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid rgba(250, 250, 250, .16);
+    font-size: .92rem;
+}
+
+.resumen__desglose > div { display: flex; justify-content: space-between; gap: 1rem; }
+
+.resumen__desglose > div[hidden] { display: none; }
+
+.resumen__desglose dt { color: rgba(250, 250, 250, .65); }
+
+.resumen__desglose dd { font-family: var(--display); font-weight: 600; }
+
+.resumen__seguro a { color: var(--papel); text-decoration: underline; }
+
+.aviso-datos { font-size: .85rem; color: var(--tinta-suave); }
+
+.aviso-datos a, .enlace-apoyo a { color: var(--nexo); }
+
+.ayuda { max-width: 760px; }
+
+.ayuda__indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 2.5rem;
+}
+
+.ayuda__indice a {
+    padding: .5rem 1rem;
+    border: 1px solid var(--linea);
+    border-radius: 100px;
+    font-family: var(--display);
+    font-weight: 500;
+}
+
+.ayuda__indice a:hover { border-color: var(--tinta); }
+
+.ayuda__tema {
+    padding-block: 2rem;
+    border-top: 1px solid var(--linea);
+    color: var(--tinta-suave);
+}
+
+.ayuda__tema h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; color: var(--tinta); }
+
+.ayuda__tema p + p, .ayuda__tema p + ul, .ayuda__tema p + ol, .ayuda__tema ul + p, .ayuda__tema ol + p { margin-top: .8rem; }
+
+.ayuda__tema ul, .ayuda__tema ol { display: grid; gap: .5rem; padding-left: 1.25rem; }
+
+.ayuda__tema ul { list-style: disc; }
+
+.ayuda__tema ol { list-style: decimal; }
+
+.ayuda__tema strong { color: var(--tinta); }
+
+.ayuda__tema a { color: var(--nexo); text-decoration: underline; }
+
+@media (max-width: 760px) {
+    .promesas { grid-template-columns: 1fr; }
+
+    .resumen__desglose { font-size: .82rem; padding-bottom: .6rem; }
 }

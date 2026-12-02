@@ -1,38 +1,41 @@
-# NEXORA — cómo se fijaron los precios
+# NEXORA — precios del catálogo
 
-Fórmula (precio con IVA incluido): `precio = costo ÷ (1 − margen de la línea)`,
-redondeado hacia arriba al siguiente número terminado en 9.
+Los precios del sitio son los del **catálogo de arranque cotizado en el Estudio
+Técnico (Unidad 3, Tabla 3)**, el mismo que usa el Plan de Negocios (Tabla 3).
+Sustituye al catálogo ilustrativo de la política de precios (Unidad 2), que
+usaba piezas de hasta $999 sin cotización real.
 
-| Línea | Margen objetivo | Por qué |
-|---|---|---|
-| Ropa | 45 % | El ejemplo de la regla: playera de $95 ÷ 0.55 = $179 |
-| Accesorios | 46 % | Con menos, la gorra (costo $53.70) quedaría en $99, debajo del mínimo de $109 |
-| Joyería | 40 % | Compensa a accesorios para acercar el promedio a 44 % |
+Regla (política de precios, regla 1): `precio = costo ÷ (1 − margen de la línea)`,
+redondeado hacia arriba a terminación en 9. Márgenes: **45 % ropa, 50 % accesorios,
+55 % joyería**. Precios con IVA incluido. Costos consultados el 22 de noviembre de 2026.
 
-**Margen bruto promedio: 45.9 %** (meta cerca de 44 %, mínimo 35 %). No baja más
-porque el mínimo de $109 en accesorios y el redondeo al 9 suben el margen.
-Con el descuento vigente aplicado, el margen más bajo es 32.1 % (pantalón cargo),
-arriba del mínimo de 20 %.
+| # | Pieza | Línea | Proveedor | Costo | Precio |
+|---|---|---|---|---:|---:|
+| 1 | Playera lisa de algodón peinado 200 g | Ropa | Trama Store | $95.00 | $179 |
+| 2 | Sweater juvenil Cora (M0012) | Ropa | Modalandia | $239.00 | $439 |
+| 3 | Top juvenil (M0013) | Ropa | Modalandia | $229.00 | $419 |
+| 4 | Chamarra Diana, unitalla | Ropa | Samva Confecciones | $225.00 | $419 |
+| 5 | Chamarra Mina, unitalla | Ropa | Samva Confecciones | $270.00 | $499 |
+| 6 | Lentes de sol ovalados (L4153) | Accesorios | Mayoreo 21 | $96.05 | $199 |
+| 7 | Lentes de sol cat eye (CAJA0156) | Accesorios | Mayoreo 21 | $51.00 | $109 |
+| 8 | Collar dorado con dije óvalo | Joyería | Luxis | $107.50 | $239 |
+| 9 | Pulsera combinada con dije de 14 mm | Joyería | Luxis | $115.00 | $259 |
+| 10 | Cadena dorada cola de ratón, 50 cm | Joyería | Luxis | $49.50 | $119 |
+| 11 | Arracada plateada circular, 15 mm | Joyería | Luxis | $35.00 | $79 |
+| 12 | Pulsera dorada con perlas y esferas | Joyería | Luxis | $52.50 | $119 |
 
-| # | Pieza | Costo | Precio | Margen | Proveedor y fuente del costo |
-|---|---|---:|---:|---:|---|
-| 1 | Sudadera oversize | $239.00 | $439 | 45.6 % | Modalandia (Moroleón): sudadera/sweater a precio de mayoreo, desde 10 pzas |
-| 2 | Camiseta de algodón peinado | $95.00 | $179 | 46.9 % | Trama Store (Puebla): playera lisa 200 g, de 10 a 49 pzas |
-| 3 | Camisa oversize de popelina | $200.00 | $369 | 45.8 % | Samva Confecciones (Moroleón): blusa/camisa económica |
-| 4 | Pantalón cargo de gabardina | $298.00 | $549 | 45.7 % | **Estimado.** Cargo de Moroleón en Mercado Libre; falta cotizar con Modalandia |
-| 5 | Gorra de cinco paneles | $53.70 | $109 | 50.7 % | Go Gorra (Toluca): gorra de 5 paneles |
-| 6 | Tote bag de lona gruesa | $81.20 | $159 | 48.9 % | Lamorralería: loneta de uso rudo 35×40 cm, 50 pzas, con logo a una tinta |
-| 7 | Lentes de sol | $81.27 | $159 | 48.9 % | MarketB2B: lentes UV400, mínimo 36 pzas |
-| 8 | Cinturón de piel | $259.00 | $489 | 47.0 % | **Estimado.** Cinto de piel de León en Mercado Libre; falta cotizar con un taller |
-| 9 | Collar con dije circular | $85.00 | $149 | 43.0 % | Luxis (Mérida): collar de acero de $170 al público, menos 50 % de mayoreo |
-| 10 | Arracadas gruesas de acero | $42.50 | $79 | 46.2 % | Luxis: arracada de $85 al público, menos 50 % |
-| 11 | Anillo solitario de acero | $117.50 | $199 | 41.0 % | Luxis: anillo con zirconias de $235 al público, menos 50 % |
-| 12 | Pulsera de eslabones | $105.00 | $179 | 41.3 % | Luxis: pulsera de eslabones gruesos de $210 al público, menos 50 % |
+Luxis: precio al público menos el 50 % de mayoreo que publica.
 
-**Atuendo de referencia (ticket de unos $700, tres piezas):** camiseta $179 +
-pantalón cargo $439.20 (con 20 % menos) + arracadas $67.15 (con 15 % menos) = **$685.35**.
+## Descuentos y envío en el sitio
 
-Los costos son los precios que los proveedores publican en sus páginas, consultados
-en diciembre de 2026. Antes de comprar hay que pedir cotización formal con factura
-y confirmar precio, mínimos y envío. Si un costo cambia, el precio se recalcula con
-la misma fórmula.
+Según la política de precios (reglas 4, 5 y 8) y el plan de negocios:
+
+- **Sin descuentos por pieza.** Los descuentos son por pedido y no se acumulan; ninguno pasa del 20 %.
+- **10 % desde tres piezas** en el mismo pedido: el carrito lo aplica solo.
+- **15 % en el primer pedido** (primeros seis meses) y **10 % de estudiante**: se aplican al confirmar el pedido, porque el sitio todavía no registra pedidos ni credenciales.
+- **Envío gratis desde $900** (ya con el descuento); abajo de eso, **$99** de tarifa fija.
+- **Entrega en 3 a 7 días hábiles** por Estafeta terrestre.
+
+Las constantes están en `back/ayudas.php` (`ENVIO_GRATIS`, `COSTO_ENVIO`,
+`PIEZAS_VOLUMEN`, `DESC_VOLUMEN`) y el cálculo en `resumenCarrito()` de
+`back/carritoLista.php`.

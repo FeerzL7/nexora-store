@@ -1,118 +1,128 @@
-"""Ilustraciones planas de producto para el catalogo NEXORA.
+"""Ilustraciones planas del catálogo de arranque de NEXORA (Unidad 3, Tabla 3).
 
-No son fotos: son siluetas de una sola tinta (negro carbon) con un acento en
-rojo Nexora, sobre fondo transparente. Al ser un sistema consistente se leen
-como una decision de marca y no como fotos de relleno mal combinadas.
+No son fotos: son siluetas de una sola tinta (negro carbón) con un acento en
+rojo NEXORA, sobre fondo transparente. Se escriben como SVG, que el navegador
+muestra tal cual, sin dependencias para convertirlas.
+
+Cuando haya fotos reales, guárdalas como image/productos/<id>/principal.webp:
+el sitio prefiere la foto y solo usa el dibujo si no la encuentra.
+Uso: python generar_productos.py
 """
-import cairosvg, os
+import math, os
 
 INK = "#1A1A1A"
 RED = "#D81B4A"
 
-def svg(cuerpo):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
-<g fill="none" stroke="{INK}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">{cuerpo}</g></svg>'''
 
-TEE = """
+def svg(cuerpo):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">'
+            f'<g fill="none" stroke="{INK}" stroke-width="10" stroke-linejoin="round" '
+            f'stroke-linecap="round">{cuerpo}</g></svg>\n')
+
+
+PLAYERA = """
 <path d="M145 92 L108 108 L82 156 L118 182 L140 158 L140 312 L260 312 L260 158 L282 182 L318 156 L292 108 L255 92
          C246 118 224 130 200 130 C176 130 154 118 145 92 Z" fill="#FFFFFF"/>
-"""
+<path d="M176 120 C190 128 210 128 224 120" stroke="%s" stroke-width="8"/>
+""" % RED
 
-HOODIE = """
-<path d="M145 96 L104 114 L78 166 L116 192 L140 166 L140 316 L260 316 L260 166 L284 192 L322 166 L296 114 L255 96 Z" fill="#FFFFFF"/>
-<path d="M138 104 C134 44 266 44 262 104 C244 134 220 146 200 146 C180 146 156 134 138 104 Z" fill="#FFFFFF"/>
-<path d="M162 220 L238 220 L246 272 L154 272 Z" fill="none"/>
-<path d="M180 142 L184 190" stroke="%s"/><path d="M220 142 L216 190" stroke="%s"/>
+SWEATER = """
+<path d="M150 92 L104 112 L72 250 L108 262 L140 172 L140 316 L260 316 L260 172 L292 262 L328 250 L296 112 L250 92
+         C240 112 222 122 200 122 C178 122 160 112 150 92 Z" fill="#FFFFFF"/>
+<path d="M142 294 L258 294" stroke-width="6"/>
+<path d="M78 232 L112 244" stroke-width="6"/><path d="M322 232 L288 244" stroke-width="6"/>
+<path d="M140 204 L260 204" stroke="%s" stroke-width="12"/>
+""" % RED
+
+TOP = """
+<path d="M156 96 L178 96 C182 128 218 128 222 96 L244 96 L250 150 C276 170 284 206 278 254 L122 254
+         C116 206 124 170 150 150 Z" fill="#FFFFFF"/>
+<path d="M130 228 L270 228" stroke-width="6"/>
+<path d="M186 138 L214 138" stroke="%s" stroke-width="8"/>
+""" % RED
+
+CHAMARRA_DIANA = """
+<path d="M148 94 L104 114 L78 300 L116 306 L140 182 L140 316 L260 316 L260 182 L284 306 L322 300 L296 114 L252 94 Z" fill="#FFFFFF"/>
+<path d="M148 94 L176 136 L200 112 L224 136 L252 94" fill="#FFFFFF"/>
+<path d="M200 112 L200 316" stroke="%s" stroke-width="8"/>
+<path d="M156 248 L182 248"/><path d="M218 248 L244 248"/>
+""" % RED
+
+CHAMARRA_MINA = """
+<path d="M150 96 L106 116 L82 290 L118 296 L140 186 L140 272 L260 272 L260 186 L282 296 L318 290 L294 116 L250 96 Z" fill="#FFFFFF"/>
+<path d="M150 96 L200 162 L250 96" fill="#FFFFFF"/>
+<path d="M200 162 L200 272" stroke-width="6"/>
+<circle cx="216" cy="194" r="7" fill="%s" stroke="none"/>
+<circle cx="216" cy="238" r="7" fill="%s" stroke="none"/>
 """ % (RED, RED)
 
-CAMISA = """
-<path d="M148 94 L106 112 L80 162 L118 188 L142 162 L142 316 L258 316 L258 162 L282 188 L320 162 L294 112 L252 94 Z" fill="#FFFFFF"/>
-<path d="M148 94 L200 148 L252 94" fill="#FFFFFF"/>
-<path d="M200 148 L200 316" stroke-width="6"/>
-<circle cx="200" cy="196" r="6" fill="%s" stroke="none"/>
-<circle cx="200" cy="248" r="6" fill="%s" stroke="none"/>
+LENTES_OVALADOS = """
+<ellipse cx="128" cy="204" rx="58" ry="46" fill="#FFFFFF"/>
+<ellipse cx="272" cy="204" rx="58" ry="46" fill="#FFFFFF"/>
+<path d="M186 196 C194 184 206 184 214 196"/>
+<path d="M70 190 L38 170"/><path d="M330 190 L362 170"/>
+<path d="M102 208 L122 190" stroke="%s" stroke-width="8"/>
+""" % RED
+
+LENTES_CAT_EYE = """
+<path d="M62 166 L184 178 C186 222 162 250 126 250 C92 250 72 224 62 166 Z" fill="#FFFFFF"/>
+<path d="M338 166 L216 178 C214 222 238 250 274 250 C308 250 328 224 338 166 Z" fill="#FFFFFF"/>
+<path d="M184 188 C194 176 206 176 216 188"/>
+<path d="M62 166 L46 146" stroke="%s" stroke-width="12"/><path d="M338 166 L354 146" stroke="%s" stroke-width="12"/>
 """ % (RED, RED)
 
-PANTALON = """
-<path d="M138 100 L262 100 L276 330 L214 330 L200 198 L186 330 L124 330 Z" fill="#FFFFFF"/>
-<path d="M138 138 L262 138" stroke-width="6"/>
-<path d="M236 112 L256 112" stroke="%s" stroke-width="8"/>
+COLLAR_OVALO = """
+<path d="M118 100 C118 254 282 254 282 100" stroke-width="6"/>
+<circle cx="200" cy="222" r="7" stroke-width="5"/>
+<ellipse cx="200" cy="266" rx="26" ry="36" fill="%s" stroke="none"/>
+<ellipse cx="200" cy="266" rx="26" ry="36"/>
 """ % RED
 
-GORRA = """
-<path d="M104 226 C104 172 147 128 200 128 C253 128 296 172 296 226 Z" fill="#FFFFFF"/>
-<path d="M294 226 C334 228 356 244 356 258 L104 258 L104 226 Z" fill="#FFFFFF"/>
-<circle cx="200" cy="176" r="20" fill="%s" stroke="none"/>
-""" % RED
-
-TOTE = """
-<path d="M116 156 L284 156 L302 330 L98 330 Z" fill="#FFFFFF"/>
-<path d="M156 156 C156 104 244 104 244 156" fill="none"/>
-<path d="M168 226 L232 226" stroke="%s" stroke-width="12"/>
-""" % RED
-
-LENTES = """
-<rect x="72" y="158" width="112" height="86" rx="30" fill="#FFFFFF"/>
-<rect x="216" y="158" width="112" height="86" rx="30" fill="#FFFFFF"/>
-<path d="M184 186 C194 174 206 174 216 186"/>
-<path d="M72 180 L38 158"/><path d="M328 180 L362 158"/>
-<path d="M96 196 L120 178" stroke="%s" stroke-width="8"/>
-""" % RED
-
-CINTURON = """
-<path d="M56 186 L344 186 L344 236 L56 236 Z" fill="#FFFFFF"/>
-<rect x="168" y="166" width="76" height="90" rx="12" fill="#FFFFFF"/>
-<path d="M206 166 L206 256" stroke="%s" stroke-width="8"/>
-<circle cx="112" cy="211" r="7" fill="%s" stroke="none"/>
-""" % (RED, RED)
-
-COLLAR = """
-<path d="M118 104 C118 268 282 268 282 104" fill="none"/>
-<circle cx="200" cy="254" r="34" fill="%s" stroke="none"/>
-<circle cx="200" cy="254" r="34" fill="none"/>
-<circle cx="200" cy="254" r="13" fill="#FFFFFF" stroke="none"/>
-""" % RED
-
-ARRACADAS = """
-<circle cx="142" cy="232" r="62" fill="none" stroke-width="16"/>
-<circle cx="268" cy="232" r="62" fill="none" stroke-width="16" stroke="%s"/>
-<path d="M142 170 C142 130 158 122 172 128"/>
-<path d="M268 170 C268 130 284 122 298 128"/>
-""" % RED
-
-ANILLO = """
-<circle cx="200" cy="242" r="76" fill="none" stroke-width="24"/>
-<path d="M200 104 L238 146 L200 188 L162 146 Z" fill="%s" stroke="none"/>
-<path d="M200 104 L238 146 L200 188 L162 146 Z" fill="none" stroke-width="8"/>
-""" % RED
-
-PULSERA = """
-<ellipse cx="200" cy="212" rx="118" ry="86" fill="none" stroke-width="16"/>
+PULSERA_DIJE = """
+<ellipse cx="200" cy="212" rx="118" ry="86" stroke-width="16"/>
 <circle cx="200" cy="126" r="20" fill="%s" stroke="none"/>
 <circle cx="82" cy="212" r="12" fill="#FFFFFF"/>
 <circle cx="318" cy="212" r="12" fill="#FFFFFF"/>
 """ % RED
 
-RELOJ = """
-<circle cx="200" cy="200" r="72" fill="#FFFFFF" stroke-width="12"/>
-<path d="M166 132 L162 66 L238 66 L234 132" fill="#FFFFFF"/>
-<path d="M166 268 L162 334 L238 334 L234 268" fill="#FFFFFF"/>
-<path d="M200 162 L200 200 L228 216" stroke="%s" stroke-width="10"/>
+CADENA = """
+<path d="M120 96 C110 304 290 304 280 96" stroke-width="8"/>
+<path d="M120 96 C110 304 290 304 280 96" stroke="%s" stroke-width="3" stroke-dasharray="3 11"/>
+<rect x="268" y="78" width="24" height="16" rx="5" fill="%s" stroke="none"/>
+""" % ("#FFFFFF", RED)
+
+ARRACADA = """
+<circle cx="142" cy="232" r="62" stroke-width="16"/>
+<circle cx="268" cy="232" r="62" stroke-width="16" stroke="%s"/>
+<path d="M142 170 C142 130 158 122 172 128"/>
+<path d="M268 170 C268 130 284 122 298 128"/>
 """ % RED
 
-PRODUCTOS = [
-    (1,  HOODIE),   (2,  TEE),      (3,  CAMISA),   (4,  PANTALON),
-    (5,  GORRA),    (6,  TOTE),     (7,  LENTES),   (8,  CINTURON),
-    (9,  COLLAR),   (10, ARRACADAS),(11, ANILLO),   (12, PULSERA),
-]
 
-destino = 'image/productos'
-for pid, cuerpo in PRODUCTOS:
-    carpeta = f'{destino}/{pid}'
-    os.makedirs(carpeta, exist_ok=True)
-    png = f'/tmp/p{pid}.png'
-    cairosvg.svg2png(bytestring=svg(cuerpo).encode(), write_to=png,
-                     output_width=800, output_height=800)
-    from PIL import Image
-    Image.open(png).save(f'{carpeta}/principal.webp', 'WEBP', quality=92)
-    print('ok', pid)
+def perlas():
+    cuentas = []
+    for i in range(16):
+        a = 2 * math.pi * i / 16
+        x, y = 200 + 118 * math.cos(a), 212 + 86 * math.sin(a)
+        if i % 2:  # esfera dorada (acento)
+            cuentas.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{RED}" stroke="none"/>')
+        else:      # perla
+            cuentas.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="17" fill="#FFFFFF" stroke-width="7"/>')
+    return '\n'.join(cuentas)
+
+
+# id del producto en catalogo_nexora.sql -> dibujo
+PRODUCTOS = {
+    1: PLAYERA, 2: SWEATER, 3: TOP, 4: CHAMARRA_DIANA, 5: CHAMARRA_MINA,
+    6: LENTES_OVALADOS, 7: LENTES_CAT_EYE,
+    8: COLLAR_OVALO, 9: PULSERA_DIJE, 10: CADENA, 11: ARRACADA, 12: perlas(),
+}
+
+if __name__ == '__main__':
+    raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'image', 'productos')
+    for pid, cuerpo in PRODUCTOS.items():
+        carpeta = os.path.join(raiz, str(pid))
+        os.makedirs(carpeta, exist_ok=True)
+        with open(os.path.join(carpeta, 'principal.svg'), 'w', encoding='utf-8') as f:
+            f.write(svg(cuerpo))
+        print('ok', pid)

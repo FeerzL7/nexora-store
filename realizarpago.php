@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_cliente'])) {
 }
 
 $lista_carrito = obtenerCarrito($con);
-$total         = totalCarrito($lista_carrito);
+$resumen       = resumenCarrito($lista_carrito);
 
 if (!$lista_carrito) {
     header('Location: carrito.php');
@@ -56,16 +56,28 @@ $titulo = 'Resumen de tu compra | NEXORA';
         </div>
 
         <div class="resumen">
+            <dl class="resumen__desglose">
+                <div><dt>Subtotal (<?php echo (int) $resumen['piezas']; ?> piezas)</dt><dd><?php echo dinero($resumen['subtotal']); ?></dd></div>
+                <?php if ($resumen['descuento']) { ?>
+                    <div><dt><?php echo DESC_VOLUMEN; ?> % por <?php echo PIEZAS_VOLUMEN; ?> piezas o más</dt><dd>−<?php echo dinero($resumen['descuento']); ?></dd></div>
+                <?php } ?>
+                <div><dt>Envío por Estafeta, 3 a 7 días hábiles</dt><dd><?php echo $resumen['envio'] ? dinero($resumen['envio']) : 'Gratis'; ?></dd></div>
+            </dl>
             <div>
-                <p class="resumen__etiqueta">Total a pagar (<?php echo MONEDA; ?>)</p>
-                <p class="resumen__total"><?php echo PRECIO . number_format($total, 2, '.', ','); ?></p>
+                <p class="resumen__etiqueta">Total a pagar con IVA (<?php echo MONEDA; ?>)</p>
+                <p class="resumen__total"><?php echo dinero($resumen['total']); ?></p>
             </div>
             <a class="boton boton--fantasma" href="carrito.php"
                style="color:var(--papel);border-color:var(--papel)">Volver al carrito</a>
         </div>
 
         <p class="enlace-apoyo">
-            La pasarela de pago todavía no está conectada. Este es el último paso disponible por ahora.
+            Al pagar aceptas los <a href="ayuda.php#terminos">términos y condiciones</a>.
+            Usamos tus datos solo para procesar, enviar y dar seguimiento a tu pedido;
+            consulta el <a href="ayuda.php#privacidad">aviso de privacidad</a>.
+        </p>
+        <p class="enlace-apoyo">
+            El cobro con tarjeta por Stripe todavía no está conectado: este es el último paso disponible por ahora.
         </p>
     </main>
 

@@ -105,6 +105,11 @@ $titulo = 'Crear cuenta | NEXORA';
                             <label for="repassword">Repite la contraseña</label>
                             <input type="password" name="repassword" id="repassword" required>
                         </div>
+                        <p class="campo campo--completo aviso-datos">
+                            NEXORA usa tus datos para crear tu cuenta, enviar tus pedidos y atender cambios.
+                            Solo te mandaremos promociones si nos lo pides. Consulta el
+                            <a href="ayuda.php#privacidad">aviso de privacidad</a>.
+                        </p>
                         <div class="campo campo--completo">
                             <button class="boton" type="submit">Crear cuenta</button>
                         </div>

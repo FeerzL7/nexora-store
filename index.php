@@ -3,7 +3,6 @@ require 'config/config.php';
 require 'config/basededatos.php';
 require 'back/carritoLista.php';
 require 'back/piezas.php';
-require 'back/resenas.php';
 
 $db  = new Database();
 $con = $db->conectar();
@@ -25,19 +24,10 @@ $sql = $con->prepare(
 $sql->execute();
 $categorias = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-// Pieza de la portada y pieza destacada: la de mayor descuento.
-$destacado = null;
-foreach ($productos as $p) {
-    if ($destacado === null || $p['descuento'] > $destacado['descuento']) {
-        $destacado = $p;
-    }
-}
-
 // Joyería para la tercera diapositiva: la primera pieza y el precio más bajo.
 $joyas = array_values(array_filter($productos, fn($p) => (int) $p['id_categoria'] === 3));
 $joya_desde = $joyas ? min(array_map(fn($p) => precioFinal($p['precio'], $p['descuento']), $joyas)) : 0;
 
-$nombres = array_column($productos, 'nombre', 'id');
 
 // Una imagen representativa por categoría, para los discos.
 $muestra = [];
@@ -59,66 +49,57 @@ $descripcion = 'Ropa, accesorios y joyería en un solo lugar. Envíos a todo Mé
 <body>
     <?php include 'header.php'; ?>
 
-    <!-- carrusel de portada: tres campañas, se desliza con el dedo en el teléfono -->
+    <!-- carrusel de portada: tres mensajes del plan, se desliza con el dedo en el teléfono -->
     <section class="carrusel" aria-roledescription="carrusel" aria-label="Lo nuevo en NEXORA">
         <div class="carrusel__pista" id="carrusel_pista">
 
             <article class="diapo diapo--papel" aria-roledescription="diapositiva" aria-label="1 de 3">
                 <div class="diapo__texto">
-                    <p class="diapo__guia">Nueva temporada</p>
+                    <p class="diapo__guia">Ropa, accesorios y joyería de acero</p>
                     <h1 class="diapo__titulo">Tu estilo empieza aquí</h1>
                     <p class="diapo__apoyo">
-                        Ropa, accesorios y joyería elegidos pieza por pieza.
-                        Solo lo que de verdad te vas a poner.
+                        Piezas elegidas para combinar entre sí. Y llegan en días,
+                        no en semanas.
                     </p>
                     <div class="diapo__acciones">
-                        <a class="boton" href="#catalogo">Comprar ahora</a>
+                        <a class="boton" href="#catalogo">Ver el catálogo</a>
                         <a class="boton boton--fantasma" href="#categorias">Explorar categorías</a>
                     </div>
                 </div>
                 <div class="diapo__marca" aria-hidden="true">
                     <span class="diapo__aro diapo__aro--relleno"></span>
                     <span class="diapo__aro diapo__aro--linea"></span>
-                    <img class="diapo__pieza" src="<?php echo e(imagenProducto(1)); ?>" alt="">
+                    <img class="diapo__pieza" src="<?php echo e(imagenProducto(2)); ?>" alt="">
                 </div>
             </article>
 
-            <?php if ($destacado && $destacado['descuento'] > 0) { ?>
             <article class="diapo diapo--tinta" aria-roledescription="diapositiva" aria-label="2 de 3">
                 <div class="diapo__texto">
-                    <p class="diapo__guia">Oferta de la semana</p>
-                    <h2 class="diapo__titulo"><?php echo e($destacado['nombre']); ?></h2>
-                    <p class="diapo__precio">
-                        <?php echo dinero(precioFinal($destacado['precio'], $destacado['descuento'])); ?>
-                        <del><?php echo dinero($destacado['precio']); ?></del>
-                    </p>
+                    <p class="diapo__guia">Para tu primera compra</p>
+                    <h2 class="diapo__titulo">15 % menos en tu primer pedido</h2>
                     <p class="diapo__apoyo">
-                        <?php echo (int) $destacado['descuento']; ?>% menos hasta el domingo.
-                        Termina en <strong class="cuenta" data-cuenta>esta semana</strong>.
+                        Válido en el primer pedido de cada cliente durante los primeros seis meses
+                        de NEXORA. No se acumula con otros descuentos.
                     </p>
                     <div class="diapo__acciones">
-                        <button class="boton" type="button"
-                                onclick="addProducto(<?php echo (int) $destacado['id']; ?>, '<?php echo e(addslashes($destacado['nombre'])); ?>')">
-                            <i class="bx bx-cart-add" aria-hidden="true"></i> Agregar con <?php echo (int) $destacado['descuento']; ?>% menos
-                        </button>
-                        <a class="boton boton--claro-linea" href="detalles.php?id=<?php echo (int) $destacado['id']; ?>">Ver detalles</a>
+                        <a class="boton" href="#catalogo">Elegir mis piezas</a>
+                        <a class="boton boton--claro-linea" href="ayuda.php#promociones">Ver condiciones</a>
                     </div>
                 </div>
                 <div class="diapo__marca" aria-hidden="true">
                     <span class="diapo__aro diapo__aro--relleno"></span>
                     <span class="diapo__aro diapo__aro--linea"></span>
-                    <img class="diapo__pieza diapo__pieza--clara" src="<?php echo e(imagenProducto($destacado['id'])); ?>" alt="">
+                    <img class="diapo__pieza" src="<?php echo e(imagenProducto(4)); ?>" alt="">
                 </div>
             </article>
-            <?php } ?>
 
             <?php if ($joyas) { ?>
             <article class="diapo diapo--rubor" aria-roledescription="diapositiva" aria-label="3 de 3">
                 <div class="diapo__texto">
-                    <p class="diapo__guia">Joyería de acero</p>
-                    <h2 class="diapo__titulo">No se oxida, no se pone verde</h2>
+                    <p class="diapo__guia">Joyería de acero inoxidable 316L</p>
+                    <h2 class="diapo__titulo">No se oxida con el agua ni con el sudor</h2>
                     <p class="diapo__apoyo">
-                        Collares, arracadas, anillos y pulseras para usar diario.
+                        Collares, pulseras, cadenas y arracadas para usar diario.
                         Desde <?php echo dinero($joya_desde); ?>.
                     </p>
                     <div class="diapo__acciones">
@@ -141,16 +122,13 @@ $descripcion = 'Ropa, accesorios y joyería en un solo lugar. Envíos a todo Mé
         </div>
     </section>
 
-    <!-- franja de confianza: responde las dudas antes de comprar -->
+    <!-- franja de confianza: las condiciones del plan, antes de que las pregunten -->
     <div class="contenedor">
         <ul class="confianza">
-            <li>
-                <?php echo estrellas(4.8); ?>
-                <span><strong>4.8 de 5</strong> en 1,236 reseñas</span>
-            </li>
-            <li><i class="bx bxs-truck" aria-hidden="true"></i><span><strong>Envío gratis</strong> desde <?php echo dinero(ENVIO_GRATIS); ?></span></li>
-            <li><i class="bx bx-refresh" aria-hidden="true"></i><span><strong>30 días</strong> para cambios</span></li>
-            <li><i class="bx bx-lock-alt" aria-hidden="true"></i><span><strong>Pago protegido</strong> y cifrado</span></li>
+            <li><i class="bx bxs-truck" aria-hidden="true"></i><span><strong>3 a 7 días hábiles</strong> a todo México</span></li>
+            <li><i class="bx bx-gift" aria-hidden="true"></i><span><strong>Envío gratis</strong> desde <?php echo dinero(ENVIO_GRATIS); ?></span></li>
+            <li><i class="bx bx-refresh" aria-hidden="true"></i><span><strong>30 días</strong> para cambiar la talla</span></li>
+            <li><i class="bx bx-lock-alt" aria-hidden="true"></i><span><strong>Pago con tarjeta</strong> protegido</span></li>
         </ul>
     </div>
 
@@ -203,16 +181,27 @@ $descripcion = 'Ropa, accesorios y joyería en un solo lugar. Envíos a todo Mé
         </div>
     </section>
 
-    <!-- reseñas -->
-    <section class="seccion seccion--rubor">
+    <!-- promesas: la propuesta de valor del plan de negocios -->
+    <section class="seccion seccion--rubor" id="promesas">
         <div class="contenedor">
             <div class="seccion__encabezado">
-                <h2 class="seccion__titulo">Lo que dicen quienes ya compraron</h2>
-                <p class="seccion__apoyo seccion__nota">
-                    <?php echo estrellas(4.8); ?> 4.8 de 5 en 1,236 reseñas
-                </p>
+                <h2 class="seccion__titulo">Tres promesas que sí cumplimos</h2>
+                <p class="seccion__apoyo">Lo que las plataformas grandes dejan descubierto.</p>
             </div>
-            <?php pintarResenas(RESENAS, $nombres); ?>
+            <ul class="promesas">
+                <li class="promesa">
+                    <p class="promesa__cifra">3 a 7 días</p>
+                    <p>Tu pedido llega a cualquier parte de México en días hábiles, no en dos o tres semanas.</p>
+                </li>
+                <li class="promesa">
+                    <p class="promesa__cifra">30 días</p>
+                    <p>Para cambiar la talla o devolver la pieza sin costo. Las instrucciones vienen en tu paquete.</p>
+                </li>
+                <li class="promesa">
+                    <p class="promesa__cifra">1 persona real</p>
+                    <p>Te contesta por WhatsApp de lunes a sábado, de 10:00 a 20:00, y te ayuda a elegir tu talla.</p>
+                </li>
+            </ul>
         </div>
     </section>
 

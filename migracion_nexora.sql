@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS `categorias` (
 INSERT INTO `categorias` (`id`, `nombre`, `activo`) VALUES
   (1, 'Ropa', 1),
   (2, 'Accesorios', 1),
-  (3, 'Joyeria', 1)
+  (3, 'Joyería', 1)
 ON DUPLICATE KEY UPDATE `nombre` = VALUES(`nombre`);
 
 -- Indices que faltaban en las busquedas mas frecuentes

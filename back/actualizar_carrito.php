@@ -29,13 +29,17 @@ if ($action === 'agregar' && $id) {
 
 // El servidor recalcula y devuelve los importes: el navegador ya no los suma solo,
 // asi no se puede desincronizar del carrito real.
-$lista = obtenerCarrito($con);
-$total = totalCarrito($lista);
+$lista   = obtenerCarrito($con);
+$resumen = resumenCarrito($lista);
 
-$datos['sub']    = PRECIO . '0.00';
-$datos['total']  = PRECIO . number_format($total, 2, '.', ',');
-$datos['total_num'] = round($total, 2);
-$datos['numero'] = array_sum($_SESSION['carrito']['productos'] ?? []);
+$datos['sub']           = PRECIO . '0.00';
+$datos['subtotal']      = dinero($resumen['subtotal']);
+$datos['descuento']     = '−' . dinero($resumen['descuento']);
+$datos['descuento_num'] = $resumen['descuento'];
+$datos['envio']         = $resumen['envio'] ? dinero($resumen['envio']) : 'Gratis';
+$datos['total']         = dinero($resumen['total']);
+$datos['mercancia_num'] = round($resumen['mercancia'], 2);
+$datos['numero']        = array_sum($_SESSION['carrito']['productos'] ?? []);
 
 foreach ($lista as $linea) {
     if ((int) $linea['id'] === (int) $id) {

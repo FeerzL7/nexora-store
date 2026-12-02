@@ -19,10 +19,12 @@
             <div>
                 <h4>Ayuda</h4>
                 <ul>
-                    <li>Envíos y entregas</li>
-                    <li>Cambios y devoluciones</li>
-                    <li>Guía de tallas</li>
-                    <li>Preguntas frecuentes</li>
+                    <li><a href="ayuda.php#envios">Envíos y entregas</a></li>
+                    <li><a href="ayuda.php#cambios">Cambios y devoluciones</a></li>
+                    <li><a href="ayuda.php#tallas">Asesoría de talla</a></li>
+                    <li><a href="ayuda.php#promociones">Promociones</a></li>
+                    <li><a href="ayuda.php#terminos">Términos y condiciones</a></li>
+                    <li><a href="ayuda.php#privacidad">Aviso de privacidad</a></li>
                 </ul>
             </div>
 
@@ -37,8 +39,8 @@
         </div>
 
         <div class="pie__cierre">
-            <p>NEXORA <?php echo date('Y'); ?></p>
-            <p>Nueva Rosita, Coahuila, México</p>
+            <p>NEXORA <?php echo date('Y'); ?>. Nueva Rosita, San Juan de Sabinas, Coahuila</p>
+            <p>Atención por WhatsApp, Instagram y TikTok: lunes a sábado, 10:00 a 20:00</p>
         </div>
     </div>
 </footer>

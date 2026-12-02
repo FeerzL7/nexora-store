@@ -45,9 +45,12 @@ if (!function_exists('recorta')) {
 if (!defined('PRECIO'))  { define('PRECIO', '$'); }
 if (!defined('MONEDA'))  { define('MONEDA', 'MXN'); }
 
-// Monto a partir del cual el envío es gratis. Lo usan la barra superior,
-// la ficha y el carrito, así que se cambia en un solo lugar.
-if (!defined('ENVIO_GRATIS')) { define('ENVIO_GRATIS', 999); }
+// Reglas de envío y descuentos de la política de precios (Unidad 2, reglas 4, 5 y 8).
+// El sitio, la ficha y el carrito las leen de aquí: se cambian en un solo lugar.
+if (!defined('ENVIO_GRATIS'))    { define('ENVIO_GRATIS', 900); }   // envío gratis desde $900
+if (!defined('COSTO_ENVIO'))     { define('COSTO_ENVIO', 99); }     // tarifa fija por debajo de $900
+if (!defined('PIEZAS_VOLUMEN'))  { define('PIEZAS_VOLUMEN', 3); }   // 10 % desde tres piezas
+if (!defined('DESC_VOLUMEN'))    { define('DESC_VOLUMEN', 10); }
 
 // Fechas de entrega en la hora de la tienda (Coahuila), no la del servidor.
 date_default_timezone_set('America/Monterrey');
@@ -59,42 +62,8 @@ if (!function_exists('dinero')) {
     }
 }
 
-if (!function_exists('calificacion')) {
-    /**
-     * Calificación de muestra de un producto: [promedio, número de reseñas].
-     * shortcut: valores ficticios derivados del id para la demo de la materia;
-     * sustituir por una tabla de reseñas reales antes de vender de verdad.
-     */
-    function calificacion($id)
-    {
-        $id = (int) $id;
-        return [4.5 + (($id * 7) % 5) / 10, 18 + ($id * 37) % 140];
-    }
-}
-
-if (!function_exists('estrellas')) {
-    /** Cinco estrellas de Boxicons con medias estrellas. Decorativas: el número va aparte. */
-    function estrellas($valor)
-    {
-        $html = '<span class="estrellas" aria-hidden="true">';
-        for ($i = 1; $i <= 5; $i++) {
-            $clase = $valor >= $i ? 'bxs-star' : ($valor >= $i - .5 ? 'bxs-star-half' : 'bx-star');
-            $html .= '<i class="bx ' . $clase . '"></i>';
-        }
-        return $html . '</span>';
-    }
-}
-
-if (!function_exists('esMasVendido')) {
-    /** shortcut: lista fija para la demo; con pedidos reales saldría de las ventas. */
-    function esMasVendido($id)
-    {
-        return in_array((int) $id, [1, 4, 10], true);
-    }
-}
-
 if (!function_exists('fechaEntrega')) {
-    /** Rango de entrega de 3 a 5 días hábiles a partir de hoy, en español: "lun 30 nov". */
+    /** Rango de entrega prometido en el plan: de 3 a 7 días hábiles. Devuelve ["lun 7 dic", "jue 10 dic"]. */
     function fechaEntrega()
     {
         $dias  = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
@@ -103,6 +72,6 @@ if (!function_exists('fechaEntrega')) {
             $t = strtotime('+' . $habiles . ' weekdays');
             return $dias[date('w', $t)] . ' ' . date('j', $t) . ' ' . $meses[date('n', $t) - 1];
         };
-        return [$texto(3), $texto(5)];
+        return [$texto(3), $texto(7)];
     }
 }
