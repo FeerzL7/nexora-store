@@ -61,13 +61,13 @@ $titulo = 'Tu carrito | NEXORA';
                 <?php foreach ($lista_carrito as $producto) {
                     $_id = (int) $producto['id']; ?>
                     <article class="linea" id="linea_<?php echo $_id; ?>">
-                        <a class="linea__foto" href="detalles.php?id=<?php echo $_id; ?>">
+                        <a class="linea__foto" href="<?php echo e(enlaceProducto($_id)); ?>">
                             <img src="<?php echo e(imagenProducto($_id)); ?>"
                                  alt="<?php echo e($producto['nombre']); ?>" loading="lazy">
                         </a>
 
                         <div>
-                            <a class="linea__nombre" href="detalles.php?id=<?php echo $_id; ?>">
+                            <a class="linea__nombre" href="<?php echo e(enlaceProducto($_id)); ?>">
                                 <?php echo e($producto['nombre']); ?>
                             </a>
                             <p class="linea__unitario">

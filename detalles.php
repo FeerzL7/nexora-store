@@ -7,7 +7,14 @@ require 'back/piezas.php';
 $db  = new Database();
 $con = $db->conectar();
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$id    = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$token = (string) filter_input(INPUT_GET, 'token');
+
+// Sin token válido no se abre la ficha: el enlace se alteró o es viejo.
+$enlace_invalido = $id && !hash_equals(tokenProducto($id), $token);
+if ($enlace_invalido) {
+    $id = false;
+}
 
 $producto = false;
 if ($id) {
@@ -60,8 +67,13 @@ if (!$producto) {
     <?php if (!$producto) { ?>
         <main class="pagina contenedor">
             <div class="sin-nada">
-                <h1 class="pagina__titulo">Esta pieza ya no está</h1>
-                <p>El enlace apunta a un producto que se agotó o se dio de baja. El catálogo completo sigue aquí.</p>
+                <?php if ($enlace_invalido) { ?>
+                    <h1 class="pagina__titulo">Este enlace no es válido</h1>
+                    <p>La dirección del producto se modificó o es de una versión anterior. Búscalo en el catálogo.</p>
+                <?php } else { ?>
+                    <h1 class="pagina__titulo">Esta pieza ya no está</h1>
+                    <p>El enlace apunta a un producto que se agotó o se dio de baja. El catálogo completo sigue aquí.</p>
+                <?php } ?>
                 <a class="boton" href="index.php#catalogo">Ver catálogo</a>
             </div>
         </main>

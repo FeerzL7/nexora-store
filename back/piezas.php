@@ -8,7 +8,7 @@ function pintarPieza(array $row)
     $id      = (int) $row['id'];
     $final   = precioFinal($row['precio'], $row['descuento']);
     $oferta  = $row['descuento'] > 0;
-    $enlace  = 'detalles.php?id=' . $id;
+    $enlace  = e(enlaceProducto($id));
     ?>
     <article class="pieza aparece" data-categoria="<?php echo (int) $row['id_categoria']; ?>">
         <a class="pieza__visual" href="<?php echo $enlace; ?>">

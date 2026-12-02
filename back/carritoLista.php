@@ -7,6 +7,22 @@
 
 require_once __DIR__ . '/ayudas.php';
 
+/**
+ * Token del enlace de un producto: hash_hmac del id con la KEY_TOKEN de
+ * config/config.php. La ficha lo exige, así que cambiar el id a mano en la
+ * dirección no abre otro producto.
+ */
+function tokenProducto($id)
+{
+    return hash_hmac('sha1', (string) (int) $id, KEY_TOKEN);
+}
+
+/** Enlace a la ficha de un producto, con su token. */
+function enlaceProducto($id)
+{
+    return 'detalles.php?id=' . (int) $id . '&token=' . tokenProducto($id);
+}
+
 /** Precio con el descuento del producto ya aplicado. */
 function precioFinal($precio, $descuento)
 {
